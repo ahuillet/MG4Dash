@@ -88,6 +88,9 @@ object MediaHub {
         // even while playing, so they are missing from getActiveSessions(). Like the stock launcher,
         // connect directly to their MediaBrowserService to get their controller.
         BROWSERS.filterNot { serviceMedia && it.packageName == USB }.forEach { connectBrowser(it) }
+        // Auxio (music player): connecting to its media service starts it and restores its last queue,
+        // paused, so that it is ready from the car's start. Only if installed: otherwise retried every 30 s
+        if (app.mg4dash.system.Firmware.installed(context, AUXIO.packageName)) connectBrowser(AUXIO)
         listenRdsText(context)
         if (serviceMedia) {
             SaicMedia.connect(context)
@@ -1163,6 +1166,8 @@ object MediaHub {
         ComponentName("com.saicmotor.media", "com.saicmotor.media.mbs.Usb1MediaBrowserService"),
         ComponentName("com.allgo.remoteui.mediabrowserservice", "com.allgo.remoteui.mediabrowserservice.RemoteUIMediaBrowserService"),
     )
+    /** Auxio, started at the car's start through its media service (see [start]). */
+    private val AUXIO = ComponentName("org.oxycblt.auxio", "org.oxycblt.auxio.AuxioService")
     private const val RADIO = "com.saicmotor.radio"
     private val ANALOG = Regex("^(FM|AM) [0-9.,]+$")
 

@@ -24,7 +24,7 @@ no_media|Nothing playing|Aucune lecture en cours|Keine Wiedergabe|Nada en reprod
 media_hint|Tap RADIO or USB / BT|Touchez RADIO ou USB / BT|RADIO oder USB / BT antippen|Pulse RADIO o USB / BT|Tocca RADIO o USB / BT|Tik op RADIO of USB / BT|RADYO veya USB / BT'ye dokunun
 src_radio|RADIO|RADIO|RADIO|RADIO|RADIO|RADIO|RADYO
 src_media|USB / BT|USB / BT|USB / BT|USB / BT|USB / BT|USB / BT|USB / BT
-map_unavailable|Map unavailable|Carte indisponible|Karte nicht verfügbar|Mapa no disponible|Mappa non disponibile|Kaart niet beschikbaar|Harita kullanılamıyor
+map_unavailable|Long press to choose an app|Appui long pour choisir une appli|Lange drücken, um eine App zu wählen|Mantén pulsado para elegir una app|Tieni premuto per scegliere un'app|Lang drukken om een app te kiezen|Uygulama seçmek için uzun basın
 map_searching|Locating…|Recherche de la position…|Position wird gesucht…|Buscando posición…|Ricerca posizione…|Positie zoeken…|Konum bulunuyor…
 heading|Heading %1$s|Cap %1$s|Richtung %1$s|Rumbo %1$s|Direzione %1$s|Koers %1$s|Yön %1$s
 altitude|alt. %1$d m|alt. %1$d m|Höhe %1$d m|alt. %1$d m|alt. %1$d m|hoogte %1$d m|rakım %1$d m
@@ -683,7 +683,7 @@ st_clock_12|12 h (no AM / PM)|12 h (sans AM / PM)|12 h (ohne AM / PM)|12 h (sin 
 st_panel_fade|Fading (dashboard style)|Estompé (style tableau de bord)|Ausgeblendet (Kombiinstrument-Stil)|Difuminado (estilo cuadro)|Sfumato (stile cruscotto)|Vervagend (dashboardstijl)|Solan (gösterge paneli tarzı)
 st_panel_full|Full|Complet|Vollständig|Completo|Completo|Volledig|Tam
 map_app_pick|App in the App card|Appli dans la carte Application|App in der App-Karte|App en la tarjeta Aplicación|App nella scheda App|App in de app-kaart|Uygulama kartındaki uygulama
-map_app_osm|OpenStreetMap map (default)|Carte OpenStreetMap (par défaut)|OpenStreetMap-Karte (Standard)|Mapa OpenStreetMap (predeterminado)|Mappa OpenStreetMap (predefinita)|OpenStreetMap-kaart (standaard)|OpenStreetMap haritası (varsayılan)
+map_app_osm|No app|Aucune appli|Keine App|Ninguna app|Nessuna app|Geen app|Uygulama yok
 map_app_unavailable|This firmware can't show another app in the App card|Ce firmware ne permet pas d'afficher une autre appli dans la carte Application|Diese Firmware kann keine andere App in der App-Karte anzeigen|Este firmware no puede mostrar otra app en la tarjeta Aplicación|Questo firmware non può mostrare un'altra app nella scheda App|Deze firmware kan geen andere app in de app-kaart tonen|Bu yazılım Uygulama kartında başka bir uygulama gösteremiyor
 map_app_failed|This app can't be shown in the App card: back to the map|Cette appli ne peut pas s'afficher dans la carte Application : retour à la carte OpenStreetMap|Diese App kann nicht in der App-Karte angezeigt werden: zurück zur Karte|Esta app no se puede mostrar en la tarjeta Aplicación: vuelta al mapa|Questa app non può essere mostrata nella scheda App: ritorno alla mappa|Deze app kan niet in de app-kaart worden getoond: terug naar de kaart|Bu uygulama Uygulama kartında gösterilemiyor: haritaya dönülüyor
 title_sound|SOUND|SON|KLANG|SONIDO|AUDIO|GELUID|SES

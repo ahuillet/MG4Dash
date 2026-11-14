@@ -26,7 +26,7 @@
     <string name="media_hint">Tik op RADIO of USB / BT</string>
     <string name="src_radio">RADIO</string>
     <string name="src_media">USB / BT</string>
-    <string name="map_unavailable">Kaart niet beschikbaar</string>
+    <string name="map_unavailable">Lang drukken om een app te kiezen</string>
     <string name="map_searching">Positie zoeken…</string>
     <string name="heading">Koers %1$s</string>
     <string name="altitude">hoogte %1$d m</string>
@@ -680,7 +680,7 @@
     <string name="st_panel_fade">Vervagend (dashboardstijl)</string>
     <string name="st_panel_full">Volledig</string>
     <string name="map_app_pick">App in de app-kaart</string>
-    <string name="map_app_osm">OpenStreetMap-kaart (standaard)</string>
+    <string name="map_app_osm">Geen app</string>
     <string name="map_app_unavailable">Deze firmware kan geen andere app in de app-kaart tonen</string>
     <string name="map_app_failed">Deze app kan niet in de app-kaart worden getoond: terug naar de kaart</string>
     <string name="title_sound">GELUID</string>

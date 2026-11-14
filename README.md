@@ -29,7 +29,7 @@ The default home screen (*Full* layout, vertical bar on the left). From left to 
   - Long press the temperature to calibrate the displayed set point (−5° to +5°, display only).
   - Long press the power button for [Keep climate on](#keep-climate-on).
 - **Energy card**: battery % to the tenth, range, average consumption, drive mode, KERS gauge (tap a segment for the regeneration level, long press for one-pedal driving) and the Charge / V2L button. See [Energy card](#energy-card).
-- **App card**: OpenStreetMap map following the car, with speed, heading and altitude, or another app of your choice; it can also leave its place as a window over home. See [App card](#app-card).
+- **App card**: an app of your choice (for example the car's navigation app), with speed, heading and altitude; this build has no OpenStreetMap map, the card asks for an app (long press) until one is chosen; it can also leave its place as a window over home. See [App card](#app-card).
 - **Weather card**: Open-Meteo forecast for the car's position, hourly or daily (swipe). When a refresh fails (no data connection) the last forecast stays for up to 3 hours.
 - **Connection icons**: on the weather card, Bluetooth, Wi-Fi, hotspot, mobile network bars and USB, as on the stock banner (the bars need a readable T-box, so not on old firmwares). Touch them for the details and links to the Bluetooth and Wi-Fi settings. On by default, in Settings › Home; with the Simple layout or with the option off, the Wi-Fi badge stays on the bar.
 - **Media card**: see [Media player](#media-player).
@@ -377,7 +377,7 @@ A short tour of the main gestures opens after a first install (*Skip* closes it 
 - Swipe the weather card: hourly ↔ daily forecast
 - Tap a segment of the KERS gauge: regeneration level; long press: one-pedal driving
 - Long press a shortcut: edit it
-- Long press the App card or the web app: Back, Move / resize (detached), and what it shows: the OpenStreetMap map or the last 3 apps, or the addresses, with *Other app…* / *Other address…*
+- Long press the App card or the web app: Back, Move / resize (detached), and what it shows: no app or the last 3 apps, or the addresses, with *Other app…* / *Other address…*
 - Fan minus at the lowest speed: climate off
 - Map "recenter" button: resume following the car; press again to switch between north up and car heading up (green)
 

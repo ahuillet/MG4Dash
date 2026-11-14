@@ -26,7 +26,7 @@
     <string name="media_hint">Tocca RADIO o USB / BT</string>
     <string name="src_radio">RADIO</string>
     <string name="src_media">USB / BT</string>
-    <string name="map_unavailable">Mappa non disponibile</string>
+    <string name="map_unavailable">Tieni premuto per scegliere un\'app</string>
     <string name="map_searching">Ricerca posizione…</string>
     <string name="heading">Direzione %1$s</string>
     <string name="altitude">alt. %1$d m</string>
@@ -680,7 +680,7 @@
     <string name="st_panel_fade">Sfumato (stile cruscotto)</string>
     <string name="st_panel_full">Completo</string>
     <string name="map_app_pick">App nella scheda App</string>
-    <string name="map_app_osm">Mappa OpenStreetMap (predefinita)</string>
+    <string name="map_app_osm">Nessuna app</string>
     <string name="map_app_unavailable">Questo firmware non può mostrare un\'altra app nella scheda App</string>
     <string name="map_app_failed">Questa app non può essere mostrata nella scheda App: ritorno alla mappa</string>
     <string name="title_sound">AUDIO</string>

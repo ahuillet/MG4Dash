@@ -26,7 +26,7 @@
     <string name="media_hint">RADYO veya USB / BT\'ye dokunun</string>
     <string name="src_radio">RADYO</string>
     <string name="src_media">USB / BT</string>
-    <string name="map_unavailable">Harita kullanılamıyor</string>
+    <string name="map_unavailable">Uygulama seçmek için uzun basın</string>
     <string name="map_searching">Konum bulunuyor…</string>
     <string name="heading">Yön %1$s</string>
     <string name="altitude">rakım %1$d m</string>
@@ -680,7 +680,7 @@
     <string name="st_panel_fade">Solan (gösterge paneli tarzı)</string>
     <string name="st_panel_full">Tam</string>
     <string name="map_app_pick">Uygulama kartındaki uygulama</string>
-    <string name="map_app_osm">OpenStreetMap haritası (varsayılan)</string>
+    <string name="map_app_osm">Uygulama yok</string>
     <string name="map_app_unavailable">Bu yazılım Uygulama kartında başka bir uygulama gösteremiyor</string>
     <string name="map_app_failed">Bu uygulama Uygulama kartında gösterilemiyor: haritaya dönülüyor</string>
     <string name="title_sound">SES</string>

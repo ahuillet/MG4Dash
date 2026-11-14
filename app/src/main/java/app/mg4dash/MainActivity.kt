@@ -432,11 +432,9 @@ class MainActivity : AppCompatActivity(), app.mg4dash.ui.Tutorial.Places {
         placeConnections()
     }
 
-    /** Consumption instead of the map with no connection and no tiles (#15), the power at full power (#29). */
+    /** The power at full power (#29); the web app gives way to consumption offline (no map in this build: the app card stays). */
     private fun insteadOf(f: SlotFrame): Card? = when {
         fxBoost && boostFrame === f -> Card.POWER
-        f.current == Card.MAP && Card.CONSUMPTION in f.cards && prefs.mapOfflineSwitch && offline() &&
-            !mapCard.hasCachedTiles(LocationRepo.location.value) -> Card.CONSUMPTION
         // The web app too, its pages online (#44): the same setting, back to it when the connection returns
         f.current == Card.WEB && Card.CONSUMPTION in f.cards && prefs.mapOfflineSwitch && offline() -> Card.CONSUMPTION
         else -> null
@@ -792,8 +790,9 @@ class MainActivity : AppCompatActivity(), app.mg4dash.ui.Tutorial.Places {
     // ── Carte ────────────────────────────────────────────────────────────────
 
     private fun renderLocation(loc: Location?, s: VehicleState) {
-        b.mapEmpty.visibility = if (isShown(Card.MAP) && (loc == null || !mapCard.available)) View.VISIBLE else View.GONE
-        if (!mapCard.available) b.mapEmpty.text = getString(R.string.map_unavailable)
+        // No map in this build: a hint to choose an app, while none is chosen
+        b.mapEmpty.visibility = if (isShown(Card.MAP) && prefs.mapApp == null) View.VISIBLE else View.GONE
+        b.mapEmpty.text = getString(R.string.map_unavailable)
         val speed = s.speedKmh?.takeIf { it >= 0f } ?: loc?.takeIf { it.hasSpeed() }?.speed?.times(3.6f)
         b.mapSpeed.put(speed?.let { app.mg4dash.system.Units.speedText(this, it) } ?: "— ${app.mg4dash.system.Units.speedUnit(this)}")
         b.mapInfo.put(listOfNotNull(
@@ -1178,6 +1177,8 @@ class MainActivity : AppCompatActivity(), app.mg4dash.ui.Tutorial.Places {
     /** The heading button alone, in the top right corner (#98): the map zooms with two fingers, a double tap is full screen. */
     private fun applyMapButtons() {
         listOf(b.mapZoomIn, b.mapZoomOut, b.mapFullscreen).forEach { it.visibility = View.GONE }
+        // No map in this build: no heading button either
+        b.mapButtons.visibility = View.GONE
         (b.mapCenter.layoutParams as android.widget.LinearLayout.LayoutParams).let { it.topMargin = 0; b.mapCenter.layoutParams = it }
         (b.mapButtons.layoutParams as android.widget.FrameLayout.LayoutParams).let {
             it.gravity = Gravity.TOP or Gravity.RIGHT; it.topMargin = dp(14); b.mapButtons.layoutParams = it
@@ -1454,7 +1455,7 @@ class MainActivity : AppCompatActivity(), app.mg4dash.ui.Tutorial.Places {
         val cn = prefs.mapApp?.let { android.content.ComponentName.unflattenFromString(it) }
         fun changed() { if (mapDetached) applyMapApp(true) else refreshMap() }
         fun use(target: android.content.ComponentName?) {
-            app.mg4dash.system.Log.i("MapApp", "menu: ${target?.packageName ?: "OpenStreetMap"}")
+            app.mg4dash.system.Log.i("MapApp", "menu: ${target?.packageName ?: "no app"}")
             prefs.mapApp = target?.flattenToString(); changed()
         }
         val rows = mutableListOf<app.mg4dash.ui.CardMenu.Row>()

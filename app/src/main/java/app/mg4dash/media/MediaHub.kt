@@ -752,14 +752,18 @@ object MediaHub {
         // The card stays on the app during the brief passage through the radio
         pinnedPkg = wheelFrom
         if (playPause) {
-            // The radio does not always take the source at this key (paused by us, it may only toggle):
-            // nothing to give back then, so the app is toggled directly
+            // The app is toggled at once, like next / previous: waiting first to see whether the radio
+            // takes the source delayed every play / pause by ~1 s. If the radio does take it, the
+            // give-back path (watchAudioSource) sets the same state again (paused if it played,
+            // played if paused), so applying it now cannot double-toggle.
             val at = wheelAt; val wasPlaying = wheelPlaying
+            Log.i(TAG, "wheel play / pause: $app toggled directly")
+            if (wasPlaying) pauseApp(app) else playApp(app)
+            // The radio does not always take the source at this key: then nothing is given back, and
+            // the press is forgotten so that a later radio start is not taken for this key
             main.postDelayed({
                 if (wheelFrom != app || wheelAt != at) return@postDelayed
                 wheelFrom = null
-                Log.i(TAG, "wheel play / pause: the radio did not take the source, $app toggled directly")
-                if (wasPlaying) pauseApp(app) else playApp(app)
             }, WHEEL_PLAY_PAUSE_FALLBACK_MS)
         }
     }

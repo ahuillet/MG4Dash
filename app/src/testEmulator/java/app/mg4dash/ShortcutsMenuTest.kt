@@ -33,7 +33,7 @@ class ShortcutsMenuTest {
     }
 
     @Test fun firstRowByDefault() {
-        assertEquals(listOf(Tile.FOG, Tile.POWER, Tile.ESP, Tile.AIDS, Tile.DEFROST, Tile.MODE), ShortcutTiles.chosen(prefs))
+        assertEquals(listOf(Tile.FOG, Tile.POWER, Tile.AIDS, Tile.DEFROST, Tile.MODE), ShortcutTiles.chosen(prefs))
     }
 
     @Test fun choiceKeptInOrderUnknownIdsSkipped() {
@@ -44,9 +44,9 @@ class ShortcutsMenuTest {
     }
 
     @Test fun addedAtTheEndOrRemoved() {
-        val cur = listOf(Tile.FOG, Tile.ESP)
-        assertEquals(listOf(Tile.FOG, Tile.ESP, Tile.V2L), ShortcutTiles.toggled(cur, Tile.V2L))
-        assertEquals(listOf(Tile.ESP), ShortcutTiles.toggled(cur, Tile.FOG))
+        val cur = listOf(Tile.FOG, Tile.DEFROST)
+        assertEquals(listOf(Tile.FOG, Tile.DEFROST, Tile.V2L), ShortcutTiles.toggled(cur, Tile.V2L))
+        assertEquals(listOf(Tile.DEFROST), ShortcutTiles.toggled(cur, Tile.FOG))
     }
 
     @Test fun stateTouchedHeldUntilConfirmed() {
@@ -68,9 +68,6 @@ class ShortcutsMenuTest {
         assertEquals(ShortcutTiles.Shown(ctx.getString(R.string.sc_on), true), once)
         // A second touch before the car answers goes back to off
         assertEquals(off, ShortcutTiles.flipped(ctx, Tile.FOG, once))
-        // ESP: inverted when off
-        val espOn = ShortcutTiles.Shown(ctx.getString(R.string.sc_active), false)
-        assertEquals(ShortcutTiles.Shown(ctx.getString(R.string.sc_inactive), true), ShortcutTiles.flipped(ctx, Tile.ESP, espOn))
         // Unknown state: nothing shown in advance
         assertEquals(null, ShortcutTiles.flipped(ctx, Tile.FOG, ShortcutTiles.Shown("", false, false)))
         // Drive mode from the mode shown: eco → normal → sport in three touches
@@ -86,10 +83,8 @@ class ShortcutsMenuTest {
         assertEquals(null, ShortcutTiles.fogAllowed(null, null))    // car silent: usable
     }
 
-    @Test fun whatIsOnIsLitInTheAccentColourEspActiveIncluded() {
+    @Test fun whatIsOnIsLitInTheAccentColour() {
         fun sh(state: String, inv: Boolean, level: Int? = null) = ShortcutTiles.Shown(state, inv, level = level)
-        assertTrue("ESP active: lit (Marc, 14/11)", ShortcutTiles.lit(Tile.ESP, sh("Active", false)))
-        assertFalse("ESP off: not lit", ShortcutTiles.lit(Tile.ESP, sh("Off", true)))
         assertTrue("rear fog light on", ShortcutTiles.lit(Tile.FOG, sh("On", true)))
         assertFalse("rear fog light off", ShortcutTiles.lit(Tile.FOG, sh("Off", false)))
         assertTrue("doors locked", ShortcutTiles.lit(Tile.DOORS, sh("Locked", false)))
@@ -98,7 +93,7 @@ class ShortcutsMenuTest {
         assertFalse("aids all off", ShortcutTiles.lit(Tile.AIDS, sh("Off", true, level = 0)))
         assertFalse("drive mode: a level, never lit", ShortcutTiles.lit(Tile.MODE, sh("Sport", false, level = 4)))
         assertFalse("switch off: an action", ShortcutTiles.lit(Tile.POWER, sh("", false)))
-        assertFalse("not read yet", ShortcutTiles.lit(Tile.ESP, null))
+        assertFalse("not read yet", ShortcutTiles.lit(Tile.FOG, null))
         assertFalse("greyed (lights off)", ShortcutTiles.lit(Tile.FOG, ShortcutTiles.Shown("Lights off", false, disabled = true)))
     }
 

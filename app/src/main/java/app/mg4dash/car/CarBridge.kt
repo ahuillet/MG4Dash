@@ -953,16 +953,7 @@ object CarBridge {
     }
     private var mockEsc = true
 
-    /** Toggles ESC: the SAIC command is a press (value 1), like the MG menu switch. */
-    fun toggleEsc() {
-        if (BuildConfig.MOCK) { mockEsc = !mockEsc; return }
-        // Old SDK without the property: VehicleControlManager (SWI68/165)
-        if (CarProps.readIntArea(VEHICLE_ESP, 0x1000000) == null && Firmware.family == Firmware.Family.LEGACY) {
-            Log.i(TAG, "ESC (old SDK): ${LegacyCar.toggleEsc()}"); return
-        }
-        val ok = CarProps.setIntArea(VEHICLE_ESP, 0x1000000, 1, "ESC (press)")
-        Log.i(TAG, "ESC: command sent → $ok, state before: ${escActive()}")
-    }
+    // No command to switch ESC off: removed on purpose (only its state is read, for the Vehicle icon)
     private const val VEHICLE_ESP = 289421317       // 0x11403805: ESC command (setDrivingEpsMode of the MG menu)
     private const val TCS_OPNG_MD = 289421343       // 0x1140381f: 1 = ESC active, 0 = off (fallback)
 

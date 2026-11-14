@@ -22,7 +22,6 @@ object ShortcutTiles {
     enum class Tile(val id: String, val icon: Int, val label: Int) {
         FOG("fog", R.drawable.ic_sc_fog, R.string.sc_fog),
         POWER("power", R.drawable.ic_sc_power, R.string.sc_power),
-        ESP("esp", R.drawable.ic_sc_esp, R.string.sc_esp),
         AIDS("aids", R.drawable.ic_sc_adas, R.string.sc_adas),
         DEFROST("defrost", R.drawable.ic_sc_defrost, R.string.sc_defrost),
         MODE("mode", R.drawable.ic_sc_mode, R.string.sc_mode),
@@ -40,7 +39,7 @@ object ShortcutTiles {
     }
 
     /** By default only the first row (Marc, 13/11): the users add the others. */
-    val DEFAULT = listOf(Tile.FOG, Tile.POWER, Tile.ESP, Tile.AIDS, Tile.DEFROST, Tile.MODE)
+    val DEFAULT = listOf(Tile.FOG, Tile.POWER, Tile.AIDS, Tile.DEFROST, Tile.MODE)
 
     /** Tiles chosen, in order; unknown ids (older or newer version) are skipped. */
     fun chosen(prefs: Prefs): List<Tile> = order(prefs.shortcutTiles)
@@ -110,7 +109,6 @@ object ShortcutTiles {
                     Shown(t(R.string.sc_lights_off), false, disabled = true) else s
             }
             Tile.POWER -> Shown("", false)
-            Tile.ESP -> CarBridge.escActive()?.let { Shown(t(if (it) R.string.sc_active else R.string.sc_inactive), !it) } ?: Shown("", false, false)
             Tile.AIDS -> aidsState(context, aids(s))
             Tile.DEFROST -> onOff(s.defrostRear)
             Tile.MODE -> s.driveMode?.let { Shown(VehicleState.driveModeLabel(it), false, level = it) } ?: Shown("", false, false)
@@ -130,14 +128,14 @@ object ShortcutTiles {
     }
 
     /**
-     * Tile lit in the theme's accent colour (Marc, 14/11, mockup A): what it switches is on / active, ESP active
-     * included (unlike [Shown.inverted], which marks the unusual state for the icons). Padlocks: locked. Android Auto:
+     * Tile lit in the theme's accent colour (Marc, 14/11, mockup A): what it switches is on / active
+     * (unlike [Shown.inverted], which marks the unusual state for the icons). Padlocks: locked. Android Auto:
      * connected. Levels (drive mode, regeneration) and actions (switch off, screen off) are never lit.
      */
     fun lit(tile: Tile, s: Shown?): Boolean {
         if (s == null || !s.available || s.state.isEmpty() || s.disabled) return false
         return when (tile) {
-            Tile.ESP, Tile.DOORS, Tile.AA -> !s.inverted
+            Tile.DOORS, Tile.AA -> !s.inverted
             Tile.AIDS -> s.level != 0
             Tile.MODE, Tile.REGEN, Tile.POWER, Tile.SCREEN -> false
             else -> s.inverted
@@ -153,8 +151,6 @@ object ShortcutTiles {
             Tile.DOORS -> if (on) R.drawable.ic_sc_doors_open else tile.icon
             Tile.MODE -> when (s.level) { 2 -> R.drawable.ic_sc_mode_eco; 3 -> R.drawable.ic_sc_mode_normal; 4 -> R.drawable.ic_sc_mode_sport; else -> tile.icon }
             Tile.FOG -> if (on) tile.icon else R.drawable.ic_sc_fog_off
-            // ESP: inverted when it is off
-            Tile.ESP -> if (on) R.drawable.ic_sc_esp_off else tile.icon
             Tile.CLIMATE -> when { !on -> R.drawable.ic_sc_clim_off; s.level == 1 -> R.drawable.ic_sc_clim_heat; else -> tile.icon }
             Tile.AIDS -> if (s.level == 0) R.drawable.ic_sc_adas_off else tile.icon
             Tile.DEFROST -> if (on) tile.icon else R.drawable.ic_sc_defrost_off
@@ -205,8 +201,6 @@ object ShortcutTiles {
             // inverted = on
             Tile.FOG, Tile.DEFROST, Tile.ONE_PEDAL, Tile.CLIMATE, Tile.BATTERY_HEAT, Tile.WHEEL_HEAT, Tile.V2L ->
                 Shown(t(if (!inv) R.string.sc_on else R.string.sc_off), !inv)
-            // inverted = off (unusual)
-            Tile.ESP -> Shown(t(if (inv) R.string.sc_active else R.string.sc_inactive), !inv)
             // inverted = unlocked
             Tile.DOORS -> Shown(t(if (inv) R.string.sc_locked else R.string.sc_unlocked), !inv)
             // inverted = locked; Android Auto: inverted = cut
@@ -259,7 +253,6 @@ object ShortcutTiles {
                     }
                 }
             }
-            Tile.ESP -> background { CarBridge.toggleEsc() }
             Tile.DEFROST -> CarBridge.toggleDefrostRear()
             Tile.MODE -> {
                 val target = nextDriveMode(modeTarget ?: s.driveMode)

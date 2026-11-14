@@ -292,13 +292,6 @@ object LegacyCar {
         return when (v) { 1 -> true; 0, 2 -> false; else -> null }
     }
 
-    fun toggleEsc(): Boolean {
-        connectControl()
-        val c = control ?: return false
-        return try { c.javaClass.getMethod("setEspSwitch", Int::class.javaPrimitiveType).invoke(c, 1); true }
-        catch (e: Exception) { Log.w(TAG, "setEspSwitch: ${(e.cause ?: e).message}"); false }
-    }
-
     private fun chInt(name: String): Int? {
         val c = charging ?: return null
         return try { c.javaClass.getMethod(name).invoke(c) as? Int } catch (_: Exception) { null }

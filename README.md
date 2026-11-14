@@ -22,7 +22,7 @@ Current version: **1.7.1** ([releases](https://github.com/Skittle6938/MG4Dash/re
 
 The default home screen (*Full* layout, vertical bar on the left). From left to right:
 
-- **Vertical bar**: Settings, Phone, Energy, Vehicle and Home, at full height when the [shortcuts menu](#shortcuts-menu) hides MG's fog light button (otherwise with the space at the top left for it). Each icon also has a long press or double tap shortcut, see [Gestures](#gestures).
+- **Vertical bar**: Settings, Climate, Phone, Energy, Vehicle and Home, at full height when the [shortcuts menu](#shortcuts-menu) hides MG's fog light button (otherwise with the space at the top left for it). Each icon also has a long press or double tap shortcut, see [Gestures](#gestures).
 - **Climate card**: set temperature (LO → HI in 1° steps) and outside temperature, fan from off to maximum, then power, A/C, AUTO, ECO, air directions and recirculation.
   - Fan minus at the lowest speed turns the climate off; long press jumps to the lowest speed.
   - Long press A/C for **intermittent A/C** (the compressor runs in cycles; tap A/C to stop).
@@ -71,7 +71,7 @@ The player (Full, Map and Simple layouts) works like the Android Auto player: th
 
 **Open Android Auto from anywhere**: with a phone connected, slide two fingers down from the top of the screen, on the home screen, a page or the settings. Without a phone, nothing happens. Moving the map with two fingers does not trigger it, as both fingers must start at the top.
 
-**Cut the phone connection**: double tap the Android Auto button (dock or vertical bar) to close the Android Auto / CarPlay session and keep it off; the icon turns red, even after a restart. The phone stays connected over Bluetooth for calls and music, and Bluetooth is offered in the sources (it is hidden while Android Auto, CarPlay or MG4Link is running). Double tap again: Android Auto comes back by itself, with the phone still plugged in. It works the same with [MG4Link](https://github.com/Skittle6938/MG4Link) chosen for the button (long press › Other app): its session is closed and it reconnects wirelessly on the next double tap. Music that was playing carries on over Bluetooth after a cut.
+**Cut the phone connection**: double tap the Android Auto button (bottom dock) to close the Android Auto / CarPlay session and keep it off; the icon turns red, even after a restart. The phone stays connected over Bluetooth for calls and music, and Bluetooth is offered in the sources (it is hidden while Android Auto, CarPlay or MG4Link is running). Double tap again: Android Auto comes back by itself, with the phone still plugged in. It works the same with [MG4Link](https://github.com/Skittle6938/MG4Link) chosen for the button (long press › Other app): its session is closed and it reconnects wirelessly on the next double tap. Music that was playing carries on over Bluetooth after a cut.
 
 **Audio source at startup** (Settings › Home › Audio source): *Automatic* (default) remembers the sources you pick and goes back by itself to the last one still available, as soon as it returns (phone reconnected, USB key plugged in…); a source that disappears is replaced after 1 s. You can also leave it to the car (*Same as the car*) or always start on Radio, Bluetooth, USB or CarPlay / Android Auto. CarPlay is never picked automatically. *Playback at startup*: as when the car was switched off (default), always paused or always playing.
 
@@ -364,7 +364,7 @@ A short tour of the main gestures opens after a first install (*Skip* closes it 
 - Long press "Home" in the dock: list of installed apps
 - Long press the clock in the dock: clock or Wi-Fi settings button
 - Vertical bar: double tap Energy turns the screen off, long press Energy switches the car off (never while moving); double tap Vehicle locks / unlocks the doors
-- Long press "Android Auto" in the dock or the vertical bar: Android Auto, CarPlay or another app; double tap: cut / restore the phone connection (see [Media player](#media-player))
+- Long press "Android Auto" in the bottom dock: Android Auto, CarPlay or another app; double tap: cut / restore the phone connection (see [Media player](#media-player))
 - Tap or swipe the bottom-right widget (or the map layout stack): next page; long press a phone favourite to change it
 - Swipe the media card up / down: next audio source; left / right: next / previous track; tap its source name: source menu
 - Long press the set temperature: temperature calibration; long press fan minus: lowest fan speed; long press A/C: intermittent A/C

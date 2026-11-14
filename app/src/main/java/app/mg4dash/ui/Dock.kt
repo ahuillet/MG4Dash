@@ -203,7 +203,8 @@ object Dock {
     /**
      * Vertical bar on the left (option; issue #6): icons only, under MG's fog light
      * button which overlays the top left and so seems to be part of it.
-     * Order: Settings, Android Auto / CarPlay (grey), Phone, Energy, Vehicle, Home.
+     * Order: Settings, Climate, Phone, Energy, Vehicle, Home (Climate in place of Android Auto / CarPlay:
+     * the bottom dock keeps both; the two finger swipe from the top still opens Android Auto).
      * Settings: touch = launcher settings, long press = car settings.
      */
     private const val BAR_DP = 72
@@ -259,7 +260,7 @@ object Dock {
         if (!rightSide(activity) && fogShown(activity)) bar.addView(android.view.View(activity), LinearLayout.LayoutParams(-1, kit.dp(68)))
         val order = listOf(
             ITEMS.first { it.label == R.string.dock_settings },
-            ITEMS.first { it.label == R.string.dock_aa },
+            ITEMS.first { it.label == R.string.dock_climate },
             ITEMS.first { it.label == R.string.dock_phone },
             ITEMS.first { it.label == R.string.dock_energy },
             ITEMS.first { it.label == R.string.dock_vehicle },

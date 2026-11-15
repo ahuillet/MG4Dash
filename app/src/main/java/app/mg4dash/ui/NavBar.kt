@@ -73,6 +73,29 @@ object NavBar {
         } catch (e: Exception) { Log.w(TAG, "home: ${e.message}") }
     }
 
+    /** At the car's start and on the Home key: navigation in front, when chosen. */
+    fun wantsNavInFront(context: Context): Boolean = Prefs(context).let { it.navFront && it.mapApp != null }
+
+    /** Handed over once per start of MG4Dash: a rebuild of home (theme…) must not bring the navigation back. */
+    private var startHandled = false
+
+    /** Home created: at the car's start (HOME intent), the navigation is brought in front, after home has shown. */
+    fun onHomeCreated(activity: android.app.Activity) {
+        if (startHandled) return
+        startHandled = true
+        val i = activity.intent ?: return
+        if (!i.hasCategory(Intent.CATEGORY_HOME) || i.getBooleanExtra(EXTRA_STAY, false) || !wantsNavInFront(activity)) return
+        val c = activity.applicationContext
+        main.postDelayed({ Log.i(TAG, "car start: navigation in front"); openNav(c) }, 1500)
+    }
+
+    /** Home key (HOME intent on home): the navigation in front, unless the bar asked for home. */
+    fun onHomeIntent(activity: android.app.Activity, i: Intent?): Boolean {
+        if (i == null || !i.hasCategory(Intent.CATEGORY_HOME) || i.getBooleanExtra(EXTRA_STAY, false) || !wantsNavInFront(activity)) return false
+        Log.i(TAG, "Home key: navigation in front")
+        return openNav(activity)
+    }
+
     // ── Place of the SAIC bar ───────────────────────────────────────────────
 
     /**

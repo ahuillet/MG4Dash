@@ -946,6 +946,9 @@
     <string name="st_fx_volume_off">Disattivato</string>
     <string name="st_nav_bar">Barra laterale MG4Dash</string>
     <string name="st_nav_bar_desc">Sopra le altre app, al posto della barra laterale dell’auto: home, navigazione, musica, clima e scorciatoie.</string>
+    <string name="st_nav_front">Navigazione a schermo intero</string>
+    <string name="st_nav_front_desc">L’app della scheda App si apre a schermo intero all’avvio e con il tasto Home, invece che nella sua scheda. La schermata MG4Dash resta nella barra laterale.</string>
+    <string name="nav_front_card">Navigazione a schermo intero: pulsante navigazione della barra laterale</string>
     <string name="nav_bar_no_app">Nessuna app di navigazione: tieni premuta la scheda App per sceglierne una</string>
     <string name="nav_bar_navigation">Navigazione</string>
     <string name="nav_bar_previous">Precedente</string>

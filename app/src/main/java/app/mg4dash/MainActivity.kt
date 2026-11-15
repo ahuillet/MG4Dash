@@ -64,6 +64,8 @@ class MainActivity : AppCompatActivity(), app.mg4dash.ui.Tutorial.Places {
         prefs = Prefs(this)
         app.mg4dash.ui.Themes.apply(this)
         themeSig = app.mg4dash.ui.Themes.signature(this)
+        // Navigation full screen in front at the car's start (setting)
+        app.mg4dash.ui.NavBar.onHomeCreated(this)
         // Heated seats read after the screen was built (app restart): rebuild
         // to show their buttons, instead of waiting for a return to the home screen (#19).
         lifecycleScope.launch {
@@ -736,6 +738,8 @@ class MainActivity : AppCompatActivity(), app.mg4dash.ui.Tutorial.Places {
         offerHomeBack()
         if (simpleMode) { simple?.onResume(); Fullscreen.apply(this); return }
         mapCard.onResume()
+        // Navigation full screen switched in the settings: the App card takes its app out, or back
+        if (prefs.navFront != builtNavFront) { builtNavFront = prefs.navFront; refreshMap() }
         if (isShown(Card.WEB) || webDetached) webCard?.show()
         if (isShown(Card.SHORTCUTS)) renderShortcuts()
         Fullscreen.apply(this)
@@ -781,6 +785,8 @@ class MainActivity : AppCompatActivity(), app.mg4dash.ui.Tutorial.Places {
         homeBackAsked = false   // opened again (MG4Link's shortcut, adb…): offered again in maintenance mode
         // Home key while home is shown: the shortcuts menu closes too (Marc, 14/11)
         if (intent?.hasCategory(Intent.CATEGORY_HOME) == true) app.mg4dash.ui.ShortcutsPanel.closeAll()
+        // Navigation full screen chosen: the Home key brings it back in front
+        if (app.mg4dash.ui.NavBar.onHomeIntent(this, intent)) return
         if (!simpleMode) setMapFullscreen(false)
         if (intent?.getBooleanExtra(app.mg4dash.ui.Tutorial.EXTRA_SHOW, false) == true) b.root.post { app.mg4dash.ui.Tutorial.show(this) }
         if (intent?.getBooleanExtra(app.mg4dash.ui.CardsEditor.EXTRA_EDIT, false) == true) b.root.post { editCards() }
@@ -793,8 +799,9 @@ class MainActivity : AppCompatActivity(), app.mg4dash.ui.Tutorial.Places {
 
     private fun renderLocation(loc: Location?, s: VehicleState) {
         // No map in this build: a hint to choose an app, while none is chosen
-        b.mapEmpty.visibility = if (isShown(Card.MAP) && prefs.mapApp == null) View.VISIBLE else View.GONE
-        b.mapEmpty.text = getString(R.string.map_unavailable)
+        // Navigation full screen in front (setting): not in the card, which says so
+        b.mapEmpty.visibility = if (isShown(Card.MAP) && (prefs.mapApp == null || prefs.navFront)) View.VISIBLE else View.GONE
+        b.mapEmpty.text = getString(if (prefs.navFront && prefs.mapApp != null) R.string.nav_front_card else R.string.map_unavailable)
         val speed = s.speedKmh?.takeIf { it >= 0f } ?: loc?.takeIf { it.hasSpeed() }?.speed?.times(3.6f)
         b.mapSpeed.put(speed?.let { app.mg4dash.system.Units.speedText(this, it) } ?: "— ${app.mg4dash.system.Units.speedUnit(this)}")
         b.mapInfo.put(listOfNotNull(
@@ -1481,6 +1488,8 @@ class MainActivity : AppCompatActivity(), app.mg4dash.ui.Tutorial.Places {
         app.mg4dash.ui.CardMenu.show(this, rows)
     }
 
+    /** "Navigation full screen" when the App card was last filled. */
+    private var builtNavFront = false
     /** App embedded in the map widget (#41, trial) and its component. */
     private var mapAppView: android.view.ViewGroup? = null
     private var mapAppCn: android.content.ComponentName? = null
@@ -1613,7 +1622,10 @@ class MainActivity : AppCompatActivity(), app.mg4dash.ui.Tutorial.Places {
         try { packageManager.getActivityInfo(cn, 0); true } catch (_: Exception) { false }
 
     private fun applyMapApp(show: Boolean) {
-        var cn = prefs.mapApp?.let { android.content.ComponentName.unflattenFromString(it) }
+        // Navigation full screen in front (setting): the app is never in the card, where it would freeze
+        // as soon as home is touched (Android 9: one app active at a time)
+        builtNavFront = prefs.navFront
+        var cn = prefs.mapApp?.takeIf { !prefs.navFront }?.let { android.content.ComponentName.unflattenFromString(it) }
         if (cn != null && !mapAppInstalled(cn)) {
             app.mg4dash.system.Log.i("MapApp", "${cn.packageName} uninstalled: back to the map")
             app.mg4dash.ui.Toasts.show(this, R.string.map_app_unavailable, long = true)

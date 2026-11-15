@@ -128,8 +128,9 @@ object EmbeddedApp {
     private val main = android.os.Handler(android.os.Looper.getMainLooper())
     private var reread = Runnable {}
 
+    /** Navigation full screen in front (setting): the app is not in the card, never forced immersive (the side bars stay over it). */
     private fun mapPackage(context: Context): String? =
-        app.mg4dash.system.Prefs(context).mapApp?.let { ComponentName.unflattenFromString(it)?.packageName }
+        app.mg4dash.system.Prefs(context).takeIf { !it.navFront }?.mapApp?.let { ComponentName.unflattenFromString(it)?.packageName }
 
     /**
      * One pass of the common rule; true when something was written, or a write was refused (the

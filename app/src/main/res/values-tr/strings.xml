@@ -946,6 +946,9 @@
     <string name="st_fx_volume_off">Kapalı</string>
     <string name="st_nav_bar">MG4Dash yan çubuğu</string>
     <string name="st_nav_bar_desc">Diğer uygulamaların üzerinde, aracın yan çubuğu yerine: ana ekran, navigasyon, müzik, klima ve kısayollar.</string>
+    <string name="st_nav_front">Tam ekran navigasyon</string>
+    <string name="st_nav_front_desc">Uygulama kartının uygulaması başlangıçta ve Ana ekran tuşuyla kartı yerine tam ekran açılır. MG4Dash ekranı yan çubukta kalır.</string>
+    <string name="nav_front_card">Tam ekran navigasyon: yan çubuktaki navigasyon düğmesi</string>
     <string name="nav_bar_no_app">Navigasyon uygulaması yok: seçmek için Uygulama kartına uzun basın</string>
     <string name="nav_bar_navigation">Navigasyon</string>
     <string name="nav_bar_previous">Önceki</string>

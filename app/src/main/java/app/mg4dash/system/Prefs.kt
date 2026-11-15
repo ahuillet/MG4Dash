@@ -484,5 +484,15 @@ class Prefs(context: Context) {
         get() = sp.getBoolean("adb_at_start", false)
         set(v) = sp.edit().putBoolean("adb_at_start", v).apply()
 
+    /** MG4Dash's side bar over the other apps, in place of the SAIC one ([app.mg4dash.ui.NavBar]). */
+    var navBar: Boolean
+        get() = sp.getBoolean("nav_bar", false)
+        set(v) = sp.edit().putBoolean("nav_bar", v).apply()
+
+    /** Place of the SAIC side bar measured on MG4Dash's screen: "side,size,top" (px), null before the first measure. */
+    var saicBarGeometry: String?
+        get() = sp.getString("saic_bar_geometry", null)
+        set(v) = sp.edit().putString("saic_bar_geometry", v).apply()
+
     val raw: SharedPreferences get() = sp
 }

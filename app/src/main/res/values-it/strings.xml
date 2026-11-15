@@ -944,4 +944,11 @@
     <string name="st_fx_sound">Effetti sonori</string>
     <string name="st_fx_volume">Volume degli effetti sonori</string>
     <string name="st_fx_volume_off">Disattivato</string>
+    <string name="st_nav_bar">Barra laterale MG4Dash</string>
+    <string name="st_nav_bar_desc">Sopra le altre app, al posto della barra laterale dell’auto: home, navigazione, musica, clima e scorciatoie.</string>
+    <string name="nav_bar_no_app">Nessuna app di navigazione: tieni premuta la scheda App per sceglierne una</string>
+    <string name="nav_bar_navigation">Navigazione</string>
+    <string name="nav_bar_previous">Precedente</string>
+    <string name="nav_bar_play_pause">Riproduci / pausa</string>
+    <string name="nav_bar_next">Successivo</string>
 </resources>

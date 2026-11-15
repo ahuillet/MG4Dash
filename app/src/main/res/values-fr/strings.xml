@@ -944,4 +944,11 @@
     <string name="st_fx_sound">Bruitages</string>
     <string name="st_fx_volume">Volume des bruitages</string>
     <string name="st_fx_volume_off">Coupé</string>
+    <string name="st_nav_bar">Barre latérale MG4Dash</string>
+    <string name="st_nav_bar_desc">Par-dessus les autres apps, à la place de la barre latérale de la voiture : accueil, navigation, musique, climatisation et raccourcis.</string>
+    <string name="nav_bar_no_app">Pas d’app de navigation : appui long sur la carte App pour en choisir une</string>
+    <string name="nav_bar_navigation">Navigation</string>
+    <string name="nav_bar_previous">Précédent</string>
+    <string name="nav_bar_play_pause">Lecture / pause</string>
+    <string name="nav_bar_next">Suivant</string>
 </resources>

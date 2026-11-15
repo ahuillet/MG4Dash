@@ -148,6 +148,8 @@ class SettingsActivity : AppCompatActivity() {
             app.mg4dash.ui.Themes.publish(this); recreate()
         }
         toggle(style, R.string.st_fullscreen, null, { prefs.fullscreen }) { prefs.fullscreen = it; Fullscreen.apply(this); app.mg4dash.ui.ShortcutsPanel.GlobalStrip.update(this); app.mg4dash.ui.EmbeddedApp.refreshImmersive(this) }
+        // MG4Dash's side bar over the other apps, in place of the SAIC one
+        toggle(style, R.string.st_nav_bar, R.string.st_nav_bar_desc, { prefs.navBar }) { prefs.navBar = it; app.mg4dash.ui.NavBar.update(this) }
         toggle(style, R.string.st_own_keyboard, R.string.st_own_keyboard_desc, { prefs.ownKeyboard }) { prefs.ownKeyboard = it }
         toggle(style, R.string.st_energy_card_power, R.string.st_energy_card_power_desc, { prefs.energyCardPower }) { prefs.energyCardPower = it }
         toggle(style, R.string.st_power_va, R.string.st_power_va_desc, { prefs.powerVa }) { prefs.powerVa = it }

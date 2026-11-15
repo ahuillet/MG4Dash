@@ -944,4 +944,11 @@
     <string name="st_fx_sound">Sound effects</string>
     <string name="st_fx_volume">Sound effects volume</string>
     <string name="st_fx_volume_off">Off</string>
+    <string name="st_nav_bar">MG4Dash side bar</string>
+    <string name="st_nav_bar_desc">Over the other apps, in place of the car’s side bar: home, navigation, music, climate and shortcuts.</string>
+    <string name="nav_bar_no_app">No navigation app: long press the App card to choose one</string>
+    <string name="nav_bar_navigation">Navigation</string>
+    <string name="nav_bar_previous">Previous</string>
+    <string name="nav_bar_play_pause">Play / pause</string>
+    <string name="nav_bar_next">Next</string>
 </resources>

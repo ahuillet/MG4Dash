@@ -710,6 +710,16 @@ object ShortcutsPanel : Application.ActivityLifecycleCallbacks {
             }
         }
 
+        /** The menu opened at once over the app in front (MG4Dash's side bar button). */
+        fun openFully(context: Context) {
+            main.post {
+                if (panel != null) { close(now = false); return@post }
+                val p = openPanel(context.applicationContext)
+                panel = p
+                p.animateTo(1f) {}
+            }
+        }
+
         /**
          * MG4Link's projection in front: the strip lets touches through, so its own two and three finger gestures from the
          * top stay whole; MG4Link sees a one finger slide down from the top itself and drives the menu by [ACTION_PULL].

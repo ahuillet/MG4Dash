@@ -750,6 +750,8 @@ class MainActivity : AppCompatActivity(), app.mg4dash.ui.Tutorial.Places {
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
         if (hasFocus) Fullscreen.apply(this)
+        // Place of the SAIC side bar, for MG4Dash's bar laid over it
+        if (hasFocus) window.decorView.post { app.mg4dash.ui.NavBar.measure(this) }
     }
 
 

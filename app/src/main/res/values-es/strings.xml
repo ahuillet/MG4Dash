@@ -949,6 +949,8 @@
     <string name="st_nav_front">Navegación a pantalla completa</string>
     <string name="st_nav_front_desc">La app de la tarjeta App se abre a pantalla completa al arrancar y con la tecla Inicio, en lugar de en su tarjeta. La pantalla de MG4Dash queda en la barra lateral.</string>
     <string name="nav_front_card">Navegación a pantalla completa: botón de navegación de la barra lateral</string>
+    <string name="st_banner_music">Música en la barra superior</string>
+    <string name="st_banner_music_desc">El título en curso (Auxio u otra app) sobre la barra superior del coche, que solo conoce sus propias fuentes. Tocar: abre el reproductor.</string>
     <string name="nav_bar_no_app">Sin app de navegación: mantén pulsada la tarjeta App para elegir una</string>
     <string name="nav_bar_navigation">Navegación</string>
     <string name="nav_bar_previous">Anterior</string>

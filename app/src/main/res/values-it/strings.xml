@@ -949,6 +949,8 @@
     <string name="st_nav_front">Navigazione a schermo intero</string>
     <string name="st_nav_front_desc">L’app della scheda App si apre a schermo intero all’avvio e con il tasto Home, invece che nella sua scheda. La schermata MG4Dash resta nella barra laterale.</string>
     <string name="nav_front_card">Navigazione a schermo intero: pulsante navigazione della barra laterale</string>
+    <string name="st_banner_music">Musica nella barra superiore</string>
+    <string name="st_banner_music_desc">Il titolo in riproduzione (Auxio o un’altra app) sopra la barra superiore dell’auto, che conosce solo le proprie sorgenti. Tocco: apre il lettore.</string>
     <string name="nav_bar_no_app">Nessuna app di navigazione: tieni premuta la scheda App per sceglierne una</string>
     <string name="nav_bar_navigation">Navigazione</string>
     <string name="nav_bar_previous">Precedente</string>

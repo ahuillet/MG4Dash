@@ -44,6 +44,8 @@ class LauncherApp : Application() {
         if (!BuildConfig.MOCK) app.mg4dash.system.BrightnessMemory.start(this)
         // MG4Dash's side bar over the other apps, in place of the SAIC one (setting)
         app.mg4dash.ui.NavBar.update(this)
+        // The player's title over the SAIC banner's music line (setting); added after the shortcuts strip, so above it
+        app.mg4dash.ui.BannerMusic.update(this)
         // ADB at start (setting, off by default)
         if (!BuildConfig.MOCK && app.mg4dash.system.Prefs(this).adbAtStart) app.mg4dash.system.AdbSwitch.enable(this, "setting at start")
         Log.i("App", "start ${BuildConfig.VERSION_NAME} (${BuildConfig.FLAVOR})")

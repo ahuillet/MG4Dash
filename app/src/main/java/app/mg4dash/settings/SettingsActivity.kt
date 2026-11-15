@@ -152,6 +152,8 @@ class SettingsActivity : AppCompatActivity() {
         toggle(style, R.string.st_nav_bar, R.string.st_nav_bar_desc, { prefs.navBar }) { prefs.navBar = it; app.mg4dash.ui.NavBar.update(this) }
         // The navigation full screen in front, instead of in the App card
         toggle(style, R.string.st_nav_front, R.string.st_nav_front_desc, { prefs.navFront }) { prefs.navFront = it }
+        // The player's title over the SAIC banner's music line
+        toggle(style, R.string.st_banner_music, R.string.st_banner_music_desc, { prefs.bannerMusic }) { prefs.bannerMusic = it; app.mg4dash.ui.BannerMusic.update(this) }
         toggle(style, R.string.st_own_keyboard, R.string.st_own_keyboard_desc, { prefs.ownKeyboard }) { prefs.ownKeyboard = it }
         toggle(style, R.string.st_energy_card_power, R.string.st_energy_card_power_desc, { prefs.energyCardPower }) { prefs.energyCardPower = it }
         toggle(style, R.string.st_power_va, R.string.st_power_va_desc, { prefs.powerVa }) { prefs.powerVa = it }

@@ -949,6 +949,8 @@
     <string name="st_nav_front">Navigation full screen</string>
     <string name="st_nav_front_desc">The App card’s app opens full screen at start and with the Home key, instead of in its card. MG4Dash’s screen stays on the side bar.</string>
     <string name="nav_front_card">Navigation full screen: navigation button on the side bar</string>
+    <string name="st_banner_music">Music in the banner</string>
+    <string name="st_banner_music_desc">The playing title (Auxio or another app) over the car’s banner, which only knows its own sources. Touch: opens the player.</string>
     <string name="nav_bar_no_app">No navigation app: long press the App card to choose one</string>
     <string name="nav_bar_navigation">Navigation</string>
     <string name="nav_bar_previous">Previous</string>

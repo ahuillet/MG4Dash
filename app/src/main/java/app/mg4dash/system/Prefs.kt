@@ -494,6 +494,11 @@ class Prefs(context: Context) {
         get() = sp.getBoolean("nav_front", false)
         set(v) = sp.edit().putBoolean("nav_front", v).apply()
 
+    /** The player's title over the SAIC banner's music line ([app.mg4dash.ui.BannerMusic]). */
+    var bannerMusic: Boolean
+        get() = sp.getBoolean("banner_music", false)
+        set(v) = sp.edit().putBoolean("banner_music", v).apply()
+
     /** Place of the SAIC side bar measured on MG4Dash's screen: "side,size,top" (px), null before the first measure. */
     var saicBarGeometry: String?
         get() = sp.getString("saic_bar_geometry", null)

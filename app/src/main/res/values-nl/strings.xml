@@ -949,6 +949,8 @@
     <string name="st_nav_front">Navigatie op volledig scherm</string>
     <string name="st_nav_front_desc">De app van de App-kaart opent bij het starten en met de Home-toets op volledig scherm, in plaats van in de kaart. Het MG4Dash-scherm blijft in de zijbalk.</string>
     <string name="nav_front_card">Navigatie op volledig scherm: navigatieknop in de zijbalk</string>
+    <string name="st_banner_music">Muziek in de bovenbalk</string>
+    <string name="st_banner_music_desc">De spelende titel (Auxio of een andere app) over de bovenbalk van de auto, die alleen zijn eigen bronnen kent. Aanraken: opent de speler.</string>
     <string name="nav_bar_no_app">Geen navigatie-app: houd de App-kaart ingedrukt om er een te kiezen</string>
     <string name="nav_bar_navigation">Navigatie</string>
     <string name="nav_bar_previous">Vorige</string>

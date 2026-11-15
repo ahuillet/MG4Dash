@@ -949,6 +949,8 @@
     <string name="st_nav_front">Tam ekran navigasyon</string>
     <string name="st_nav_front_desc">Uygulama kartının uygulaması başlangıçta ve Ana ekran tuşuyla kartı yerine tam ekran açılır. MG4Dash ekranı yan çubukta kalır.</string>
     <string name="nav_front_card">Tam ekran navigasyon: yan çubuktaki navigasyon düğmesi</string>
+    <string name="st_banner_music">Üst çubukta müzik</string>
+    <string name="st_banner_music_desc">Çalan parça (Auxio veya başka bir uygulama), yalnızca kendi kaynaklarını bilen aracın üst çubuğunun üzerinde. Dokunma: oynatıcıyı açar.</string>
     <string name="nav_bar_no_app">Navigasyon uygulaması yok: seçmek için Uygulama kartına uzun basın</string>
     <string name="nav_bar_navigation">Navigasyon</string>
     <string name="nav_bar_previous">Önceki</string>

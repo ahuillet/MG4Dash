@@ -1181,7 +1181,29 @@ object MediaHub {
     }
     private val browserControllers = mutableMapOf<String, MediaController>()
     private val browsers = mutableMapOf<String, MediaBrowser>()
-    private val watched = mutableSetOf<MediaSession.Token>()
+    /**
+     * The controller given [callback], for each session followed. Kept here on purpose: the framework only holds a
+     * controller weakly (MediaController's callback stub has a WeakReference to it). The one registered was often a
+     * controller of getActiveSessions(), new at each pass and dropped at the next one: once collected, its session's
+     * changes (Auxio's track, play / pause) were lost without a sound, and with the session already "watched" no other
+     * controller took over; the card and the banner then only changed at the next pass, at a radio or source event
+     * (~1 s after a wheel key) or at the 5 s reread.
+     */
+    private val watched = mutableMapOf<MediaSession.Token, MediaController>()
+
+    /** [callback] on each candidate's session, through a controller kept in [watched]; sessions no longer there are let go. */
+    private fun watch(candidates: List<MediaController>) {
+        candidates.forEach { c ->
+            if (c.sessionToken !in watched) {
+                c.registerCallback(callback, main)
+                watched[c.sessionToken] = c
+            }
+        }
+        val live = candidates.map { it.sessionToken }.toSet()
+        watched.keys.filter { it !in live }.forEach { t -> watched.remove(t)?.let { unwatch(it) } }
+    }
+
+    private fun unwatch(c: MediaController) { try { c.unregisterCallback(callback) } catch (_: Exception) {} }
     private val emptySince = mutableMapOf<String, Long>()
 
     /**
@@ -1246,9 +1268,7 @@ object MediaHub {
         // No more phone projecting: the CarPlay / Android Auto player is no longer offered (#36)
         val candidates = (active + browserControllers.values).filter { !gone(it.packageName) }
         lastCandidates = candidates
-        candidates.forEach { c ->
-            if (watched.add(c.sessionToken)) c.registerCallback(callback, main)
-        }
+        watch(candidates)
         val playing = candidates.firstOrNull { it.playbackState?.state == PlaybackState.STATE_PLAYING }
         pauseOthersOnStart(candidates)
         val source = effectiveSource(candidates)
@@ -1348,6 +1368,7 @@ object MediaHub {
                 if (dead) main.postDelayed({ reconnectBrowser(pkg, "session détruite") }, 1_000)
             }
             current = null
+            watched.values.forEach { unwatch(it) }
             watched.clear()
             reevaluate()
         }

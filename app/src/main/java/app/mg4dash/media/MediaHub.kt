@@ -1166,8 +1166,9 @@ object MediaHub {
         ComponentName("com.saicmotor.media", "com.saicmotor.media.mbs.Usb1MediaBrowserService"),
         ComponentName("com.allgo.remoteui.mediabrowserservice", "com.allgo.remoteui.mediabrowserservice.RemoteUIMediaBrowserService"),
     )
-    /** Auxio, started at the car's start through its media service (see [start]). */
-    private val AUXIO = ComponentName("org.oxycblt.auxio", "org.oxycblt.auxio.AuxioService")
+    /** Auxio, started at the car's start through its media service (see [start]); its button on the side bar. */
+    const val AUXIO_PKG = "org.oxycblt.auxio"
+    private val AUXIO = ComponentName(AUXIO_PKG, "org.oxycblt.auxio.AuxioService")
     private const val RADIO = "com.saicmotor.radio"
     private val ANALOG = Regex("^(FM|AM) [0-9.,]+$")
 

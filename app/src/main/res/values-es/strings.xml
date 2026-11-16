@@ -953,7 +953,4 @@
     <string name="st_banner_music_desc">El título en curso (Auxio u otra app) sobre la barra superior del coche, que solo conoce sus propias fuentes. Tocar: abre el reproductor.</string>
     <string name="nav_bar_no_app">Sin app de navegación: mantén pulsada la tarjeta App para elegir una</string>
     <string name="nav_bar_navigation">Navegación</string>
-    <string name="nav_bar_previous">Anterior</string>
-    <string name="nav_bar_play_pause">Reproducir / pausa</string>
-    <string name="nav_bar_next">Siguiente</string>
 </resources>

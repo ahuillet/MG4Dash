@@ -953,7 +953,4 @@
     <string name="st_banner_music_desc">Der laufende Titel (Auxio oder eine andere App) über der Kopfleiste des Autos, die nur ihre eigenen Quellen kennt. Tippen: öffnet den Player.</string>
     <string name="nav_bar_no_app">Keine Navigations-App: lange auf die App-Karte drücken, um eine zu wählen</string>
     <string name="nav_bar_navigation">Navigation</string>
-    <string name="nav_bar_previous">Zurück</string>
-    <string name="nav_bar_play_pause">Wiedergabe / Pause</string>
-    <string name="nav_bar_next">Weiter</string>
 </resources>

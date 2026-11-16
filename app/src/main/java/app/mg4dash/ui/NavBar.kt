@@ -7,22 +7,15 @@ import android.content.Intent
 import android.graphics.PixelFormat
 import android.os.Handler
 import android.os.Looper
-import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
 import android.view.WindowManager
 import android.widget.ImageView
 import android.widget.LinearLayout
-import android.widget.TextView
 import app.mg4dash.R
 import app.mg4dash.media.MediaHub
 import app.mg4dash.system.Log
 import app.mg4dash.system.Prefs
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.launch
 
 /**
  * Side bar over the other apps, in place of the SAIC one: the navigation app runs full screen as a real app, not in a
@@ -42,8 +35,6 @@ object NavBar {
     const val EXTRA_STAY = "app.mg4dash.extra.STAY"
 
     private val main = Handler(Looper.getMainLooper())
-    private var scope: CoroutineScope? = null
-    private var job: Job? = null
     private var bar: LinearLayout? = null
     private var shownGeometry: String? = null
     /** The SAIC bar is hidden (immersive app in front): so is this one. */
@@ -181,73 +172,57 @@ object NavBar {
 
     private fun remove() {
         val v = bar ?: return
-        job?.cancel(); job = null
         try { wm(v.context).removeViewImmediate(v) } catch (_: Throwable) {}
         bar = null; shownGeometry = null
         Log.i(TAG, "removed")
     }
 
+    /**
+     * As the SAIC bar (SystemUI's dock_container / dock_item, DockSwitchEnum): one column of buttons, in the same
+     * order (home, navigation, music, phone, then the car's screens), each taking an equal share of the bar's length,
+     * the glyph centered in it. SAIC draws a ~40 px glyph in a 130 px tile on its 142 px bar (dock_bar_width): the
+     * glyph here is about 0.3 of the bar's width (MG4Dash's 24-unit icons have a 2-unit margin, hence 0.36).
+     */
     private fun build(c: Context, vertical: Boolean, size: Int): LinearLayout {
-        val d = c.resources.displayMetrics.density
-        fun dp(x: Int) = (x * d).toInt()
         fun color(r: Int) = Themes.color(c, r)
         val root = LinearLayout(c).apply {
             orientation = if (vertical) LinearLayout.VERTICAL else LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER
             setBackgroundColor(color(R.color.bg_top))
-            setPadding(dp(4), dp(8), dp(4), dp(8))
         }
-        val icon = (size * 0.5f).toInt().coerceIn(dp(28), dp(48))
-        fun button(res: Int, desc: Int, tint: Int = R.color.text_value, act: () -> Unit) = ImageView(c).apply {
-            setImageResource(res)
-            setColorFilter(color(tint))
-            contentDescription = c.getString(desc)
-            scaleType = ImageView.ScaleType.FIT_CENTER
-            val pad = dp(10)
-            setPadding(pad, pad, pad, pad)
-            isClickable = true
-            background = android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(color(R.color.button_pressed)), null, null)
-            setOnClickListener { act() }
-            root.addView(this, LinearLayout.LayoutParams(icon + 2 * pad, icon + 2 * pad))
-        }
-        fun space() = root.addView(View(c), LinearLayout.LayoutParams(0, 0, 1f).apply { if (vertical) { width = 1 } else { height = 1 } })
-
-        button(R.drawable.ic_home, R.string.dock_home) { openHome(c) }
-        button(R.drawable.ic_navigation, R.string.nav_bar_navigation, R.color.accent_action) { openNav(c) }
-        space()
-        // The player: title (touch: opens its app), previous / play-pause / next
-        val title = TextView(c).apply {
-            setTextColor(color(R.color.text_value))
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
-            gravity = Gravity.CENTER
-            maxLines = if (vertical) 4 else 1
-            ellipsize = android.text.TextUtils.TruncateAt.END
-            setPadding(dp(2), dp(4), dp(2), dp(4))
-            setOnClickListener { openPlayer(c) }
-        }
-        root.addView(title, if (vertical) LinearLayout.LayoutParams(-1, -2) else LinearLayout.LayoutParams(dp(260), -2))
-        button(R.drawable.ic_prev, R.string.nav_bar_previous) { MediaHub.previous() }
-        val play = button(R.drawable.ic_play, R.string.nav_bar_play_pause, R.color.accent_action) { MediaHub.playPause() }
-        button(R.drawable.ic_next, R.string.nav_bar_next) { MediaHub.next() }
-        space()
-        button(R.drawable.ic_snow, R.string.dock_climate, R.color.accent_cold) { openClimate(c) }
-        button(R.drawable.ic_apps, R.string.st_shortcuts_menu) { ShortcutsPanel.GlobalStrip.openFully(c) }
-
-        val s = scope ?: CoroutineScope(SupervisorJob() + Dispatchers.Main).also { scope = it }
-        job?.cancel()
-        job = s.launch {
-            MediaHub.now.collect { n ->
-                title.text = if (n.available) n.title.ifBlank { n.source } else ""
-                play.setImageResource(if (n.playing) R.drawable.ic_pause else R.drawable.ic_play)
+        val icon = (size * 0.36f).toInt()
+        val pressed = android.content.res.ColorStateList.valueOf(color(R.color.button_pressed))
+        fun button(res: Int, desc: String, act: () -> Unit) {
+            val cell = android.widget.FrameLayout(c).apply {
+                isClickable = true
+                contentDescription = desc
+                background = android.graphics.drawable.RippleDrawable(pressed, null, android.graphics.drawable.ColorDrawable(0xFFFFFFFF.toInt()))
+                setOnClickListener { act() }
             }
+            cell.addView(ImageView(c).apply {
+                setImageResource(res)
+                setColorFilter(color(R.color.text_value))
+                scaleType = ImageView.ScaleType.FIT_CENTER
+            }, android.widget.FrameLayout.LayoutParams(icon, icon, Gravity.CENTER))
+            root.addView(cell, if (vertical) LinearLayout.LayoutParams(-1, 0, 1f) else LinearLayout.LayoutParams(0, -1, 1f))
         }
+
+        button(R.drawable.ic_home, c.getString(R.string.dock_home)) { openHome(c) }
+        button(R.drawable.ic_navigation, c.getString(R.string.nav_bar_navigation)) { openNav(c) }
+        button(R.drawable.ic_music, AUXIO_LABEL) { openAuxio(c) }
+        button(R.drawable.ic_snow, c.getString(R.string.dock_climate)) { openClimate(c) }
+        button(R.drawable.ic_apps, c.getString(R.string.st_shortcuts_menu)) { ShortcutsPanel.GlobalStrip.openFully(c) }
         return root
     }
 
-    private fun openPlayer(c: Context) {
-        val pkg = MediaHub.now.value.packageName ?: return
+    private const val AUXIO_LABEL = "Auxio"
+
+    /** Auxio's screen (its player, where it was left); without Auxio, the app of the player shown. */
+    private fun openAuxio(c: Context) {
+        val pkg = MediaHub.AUXIO_PKG.takeIf { c.packageManager.getLaunchIntentForPackage(it) != null }
+            ?: MediaHub.now.value.packageName ?: return
         val i = c.packageManager.getLaunchIntentForPackage(pkg) ?: return
-        try { c.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) { Log.w(TAG, "player $pkg: ${e.message}") }
+        try { c.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)) }
+        catch (e: Exception) { Log.w(TAG, "player $pkg: ${e.message}") }
     }
 
     private fun openClimate(c: Context) {

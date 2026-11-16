@@ -953,7 +953,4 @@
     <string name="st_banner_music_desc">Il titolo in riproduzione (Auxio o un’altra app) sopra la barra superiore dell’auto, che conosce solo le proprie sorgenti. Tocco: apre il lettore.</string>
     <string name="nav_bar_no_app">Nessuna app di navigazione: tieni premuta la scheda App per sceglierne una</string>
     <string name="nav_bar_navigation">Navigazione</string>
-    <string name="nav_bar_previous">Precedente</string>
-    <string name="nav_bar_play_pause">Riproduci / pausa</string>
-    <string name="nav_bar_next">Successivo</string>
 </resources>

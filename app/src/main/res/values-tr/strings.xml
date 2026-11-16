@@ -953,7 +953,4 @@
     <string name="st_banner_music_desc">Çalan parça (Auxio veya başka bir uygulama), yalnızca kendi kaynaklarını bilen aracın üst çubuğunun üzerinde. Dokunma: oynatıcıyı açar.</string>
     <string name="nav_bar_no_app">Navigasyon uygulaması yok: seçmek için Uygulama kartına uzun basın</string>
     <string name="nav_bar_navigation">Navigasyon</string>
-    <string name="nav_bar_previous">Önceki</string>
-    <string name="nav_bar_play_pause">Oynat / duraklat</string>
-    <string name="nav_bar_next">Sonraki</string>
 </resources>

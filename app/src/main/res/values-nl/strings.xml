@@ -953,7 +953,4 @@
     <string name="st_banner_music_desc">De spelende titel (Auxio of een andere app) over de bovenbalk van de auto, die alleen zijn eigen bronnen kent. Aanraken: opent de speler.</string>
     <string name="nav_bar_no_app">Geen navigatie-app: houd de App-kaart ingedrukt om er een te kiezen</string>
     <string name="nav_bar_navigation">Navigatie</string>
-    <string name="nav_bar_previous">Vorige</string>
-    <string name="nav_bar_play_pause">Afspelen / pauze</string>
-    <string name="nav_bar_next">Volgende</string>
 </resources>

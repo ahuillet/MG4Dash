@@ -953,7 +953,4 @@
     <string name="st_banner_music_desc">The playing title (Auxio or another app) over the car’s banner, which only knows its own sources. Touch: opens the player.</string>
     <string name="nav_bar_no_app">No navigation app: long press the App card to choose one</string>
     <string name="nav_bar_navigation">Navigation</string>
-    <string name="nav_bar_previous">Previous</string>
-    <string name="nav_bar_play_pause">Play / pause</string>
-    <string name="nav_bar_next">Next</string>
 </resources>

@@ -166,9 +166,11 @@ object BannerMusic {
             colors()
         }
 
+        /** The icon tells the state: "play" while it plays, "pause" while paused (not the action a touch would do). */
         fun show(line: String, playing: Boolean) {
             if (text.text.toString() != line) text.text = line
-            state.setImageResource(if (playing) R.drawable.ic_pause else R.drawable.ic_play)
+            val icon = if (playing) R.drawable.ic_play else R.drawable.ic_pause
+            if (state.tag != icon) { state.setImageResource(icon); state.tag = icon }
         }
 
         /** SystemUI's status_bar_background / status_bar_text_color: #E4E4E8 / black by day, black / white at night. */

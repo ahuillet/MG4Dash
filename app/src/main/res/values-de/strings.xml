@@ -944,7 +944,7 @@
     <string name="st_fx_sound">Soundeffekte</string>
     <string name="st_fx_volume">Lautstärke der Soundeffekte</string>
     <string name="st_fx_volume_off">Aus</string>
-    <string name="st_nav_bar">MG4Dash-Seitenleiste</string>
+    <string name="st_nav_bar">AH-Seitenleiste</string>
     <string name="st_nav_bar_desc">Über den anderen Apps, anstelle der Seitenleiste des Autos: Start, Navigation, Musik, Klima und Schnellzugriffe.</string>
     <string name="st_nav_front">Navigation im Vollbild</string>
     <string name="st_nav_front_desc">Die App der App-Karte öffnet sich beim Start und mit der Home-Taste im Vollbild statt in ihrer Karte. Der MG4Dash-Bildschirm bleibt über die Seitenleiste erreichbar.</string>

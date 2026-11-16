@@ -944,7 +944,7 @@
     <string name="st_fx_sound">Sound effects</string>
     <string name="st_fx_volume">Sound effects volume</string>
     <string name="st_fx_volume_off">Off</string>
-    <string name="st_nav_bar">MG4Dash side bar</string>
+    <string name="st_nav_bar">AH side bar</string>
     <string name="st_nav_bar_desc">Over the other apps, in place of the car’s side bar: home, navigation, music, climate and shortcuts.</string>
     <string name="st_nav_front">Navigation full screen</string>
     <string name="st_nav_front_desc">The App card’s app opens full screen at start and with the Home key, instead of in its card. MG4Dash’s screen stays on the side bar.</string>

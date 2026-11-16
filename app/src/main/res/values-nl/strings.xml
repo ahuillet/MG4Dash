@@ -944,7 +944,7 @@
     <string name="st_fx_sound">Geluidseffecten</string>
     <string name="st_fx_volume">Volume van de geluidseffecten</string>
     <string name="st_fx_volume_off">Uit</string>
-    <string name="st_nav_bar">MG4Dash-zijbalk</string>
+    <string name="st_nav_bar">AH-zijbalk</string>
     <string name="st_nav_bar_desc">Over de andere apps, in plaats van de zijbalk van de auto: start, navigatie, muziek, klimaat en snelkoppelingen.</string>
     <string name="st_nav_front">Navigatie op volledig scherm</string>
     <string name="st_nav_front_desc">De app van de App-kaart opent bij het starten en met de Home-toets op volledig scherm, in plaats van in de kaart. Het MG4Dash-scherm blijft in de zijbalk.</string>

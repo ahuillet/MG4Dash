@@ -944,7 +944,7 @@
     <string name="st_fx_sound">Ses efektleri</string>
     <string name="st_fx_volume">Ses efektleri seviyesi</string>
     <string name="st_fx_volume_off">Kapalı</string>
-    <string name="st_nav_bar">MG4Dash yan çubuğu</string>
+    <string name="st_nav_bar">AH yan çubuğu</string>
     <string name="st_nav_bar_desc">Diğer uygulamaların üzerinde, aracın yan çubuğu yerine: ana ekran, navigasyon, müzik, klima ve kısayollar.</string>
     <string name="st_nav_front">Tam ekran navigasyon</string>
     <string name="st_nav_front_desc">Uygulama kartının uygulaması başlangıçta ve Ana ekran tuşuyla kartı yerine tam ekran açılır. MG4Dash ekranı yan çubukta kalır.</string>

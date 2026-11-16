@@ -944,7 +944,7 @@
     <string name="st_fx_sound">Efectos de sonido</string>
     <string name="st_fx_volume">Volumen de los efectos de sonido</string>
     <string name="st_fx_volume_off">Desactivado</string>
-    <string name="st_nav_bar">Barra lateral MG4Dash</string>
+    <string name="st_nav_bar">Barra lateral AH</string>
     <string name="st_nav_bar_desc">Sobre las demás apps, en lugar de la barra lateral del coche: inicio, navegación, música, climatización y accesos.</string>
     <string name="st_nav_front">Navegación a pantalla completa</string>
     <string name="st_nav_front_desc">La app de la tarjeta App se abre a pantalla completa al arrancar y con la tecla Inicio, en lugar de en su tarjeta. La pantalla de MG4Dash queda en la barra lateral.</string>

@@ -944,7 +944,7 @@
     <string name="st_fx_sound">Bruitages</string>
     <string name="st_fx_volume">Volume des bruitages</string>
     <string name="st_fx_volume_off">Coupé</string>
-    <string name="st_nav_bar">Barre latérale MG4Dash</string>
+    <string name="st_nav_bar">Barre latérale AH</string>
     <string name="st_nav_bar_desc">Par-dessus les autres apps, à la place de la barre latérale de la voiture : accueil, navigation, musique, climatisation et raccourcis.</string>
     <string name="st_nav_front">Navigation en plein écran</string>
     <string name="st_nav_front_desc">L’app de la carte App s’ouvre en plein écran au démarrage et avec la touche Accueil, au lieu de dans sa carte. L’écran MG4Dash reste dans la barre latérale.</string>

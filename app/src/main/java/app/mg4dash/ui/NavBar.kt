@@ -14,6 +14,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import app.mg4dash.R
 import app.mg4dash.media.MediaHub
+import app.mg4dash.system.Apps
 import app.mg4dash.system.Log
 import app.mg4dash.system.Prefs
 
@@ -209,6 +210,7 @@ object NavBar {
         button(R.drawable.ic_home, c.getString(R.string.dock_home)) { openHome(c) }
         button(R.drawable.ic_navigation, c.getString(R.string.nav_bar_navigation)) { openNav(c) }
         button(R.drawable.ic_music, AUXIO_LABEL) { openAuxio(c) }
+        button(R.drawable.ic_phone, c.getString(R.string.dock_phone)) { openPhone(c) }
         button(R.drawable.ic_snow, c.getString(R.string.dock_climate)) { openClimate(c) }
         button(R.drawable.ic_apps, c.getString(R.string.st_shortcuts_menu)) { ShortcutsPanel.GlobalStrip.openFully(c) }
         return root
@@ -223,6 +225,14 @@ object NavBar {
         val i = c.packageManager.getLaunchIntentForPackage(pkg) ?: return
         try { c.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)) }
         catch (e: Exception) { Log.w(TAG, "player $pkg: ${e.message}") }
+    }
+
+    /**
+     * The car's own phone app, as the SAIC bar's Call button (DockBar: com.saicmotor.hmi.btcall's BtCallActivity),
+     * never MG4Dash's phone page; com.saicmotor.btphone on firmwares that have it instead.
+     */
+    private fun openPhone(c: Context) {
+        Apps.open(c, Apps.stock(c, Apps.BT_CALL, Apps.BT_PHONE), c.getString(R.string.dock_phone))
     }
 
     private fun openClimate(c: Context) {

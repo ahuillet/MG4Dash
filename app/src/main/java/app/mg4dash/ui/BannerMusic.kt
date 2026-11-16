@@ -32,8 +32,9 @@ import kotlinx.coroutines.launch
  *
  * A system window that never takes focus, as the side bar ([NavBar]), laid where SystemUI puts its music line
  * (statusbar_container.xml: after the 20 px padding, the 56 px rear fog switch and a 20 px margin; play state icon,
- * 16 px, 400 px of text at 30 px). Its colors are the banner's, by day and by night. Hidden with nothing playing (SAIC's
- * line shows through), and with the banner (immersive app in front). Touch: opens the player's app.
+ * 16 px, 400 px of text at 30 px). Its colors are the banner's, by day and by night. Shown only while the navigation app
+ * is the top activity ([app.mg4dash.system.TopApp]); hidden over any other app and MG4Dash, with nothing playing
+ * (SAIC's line shows through), and with the banner (immersive app in front). Touch: opens the player's app.
  */
 @SuppressLint("StaticFieldLeak")
 object BannerMusic {
@@ -57,6 +58,13 @@ object BannerMusic {
     private var bannerHidden = false
     /** Something is playing or paused to show. */
     private var hasTrack = false
+    /** The navigation app is the top activity: the line only shows over it (not over MG4Dash or any other app). */
+    private var navInFront = false
+
+    /** The car's navigation (Telenav) when no navigation app is chosen. */
+    private const val TELENAV = "com.telenav.app.arp"
+
+    private fun navPackage(c: Context): String = NavBar.navApp(c)?.packageName ?: TELENAV
 
     /** At start and when the setting changes. */
     fun update(context: Context) {
@@ -96,14 +104,18 @@ object BannerMusic {
                     refresh()
                 }
             }
+            app.mg4dash.system.TopApp.listen(c) { pkg ->
+                navInFront = pkg != null && pkg == navPackage(c)
+                refresh()
+            }
             Log.i(TAG, "added over the banner's music line")
         } catch (e: Throwable) { Log.w(TAG, "add: ${e.message}") }
     }
 
-    /** Shown only with a track and the banner in sight; hidden, its window lets the touches through. */
+    /** Shown only with a track, the banner in sight and the navigation in front; hidden, its window lets the touches through. */
     private fun refresh() {
         val v = view ?: return
-        val shown = hasTrack && !bannerHidden
+        val shown = hasTrack && !bannerHidden && navInFront
         if ((v.visibility == View.VISIBLE) == shown) return
         v.visibility = if (shown) View.VISIBLE else View.GONE
         (v.layoutParams as? WindowManager.LayoutParams)?.let { lp ->
@@ -116,6 +128,8 @@ object BannerMusic {
     private fun remove() {
         val v = view ?: return
         job?.cancel(); job = null
+        app.mg4dash.system.TopApp.stop()
+        navInFront = false
         try { wm(v.context).removeViewImmediate(v) } catch (_: Throwable) {}
         view = null
         Log.i(TAG, "removed")

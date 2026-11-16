@@ -22,6 +22,7 @@ object SaicHvacPage {
     /** SWI68 R59 to R73 (#112): openHvac = 1, closeHvac = 2, no arguments, checked in their SystemUI. */
     private const val PAGE_SERVICE = "com.saicmotor.sdk.external.IPageService"
     private const val TX_STOP_HVAC = 2
+    private const val TX_OPEN_HVAC = 1
 
     @Volatile private var binder: IBinder? = null
     /** The service's own name, asked once connected: not the same on every SWI68 (#112, R69 refused ours). */
@@ -61,6 +62,38 @@ object SaicHvacPage {
     /** Prepares the connection (old firmwares only), to be able to close the page without waiting. */
     fun prepare(ctx: Context) { if (app.mg4dash.system.Firmware.family != app.mg4dash.system.Firmware.Family.A9) bind(ctx) }
 
+    /**
+     * The page was opened on purpose (MG4Dash's side bar), and not seen closed since: the watch that closes the page
+     * the car opens by itself ([app.mg4dash.car.CarBridge], setting #48) leaves it.
+     */
+    @Volatile var openedOnPurpose = false
+
+    /**
+     * Opens the SAIC climate page as SystemUI's own climate button does (StatusBar.startOrCloseHvac: start type 0 "by
+     * hand", then the hvac page shown), through the same exported service: IPageService.openHvac (transaction 1),
+     * whose PageManagerBinder does just that. Only with IPageService, where transaction 1 is known to be openHvac.
+     * Waits up to 1 s for the connection: to be called off the main thread. False if the page cannot be opened this way.
+     */
+    fun open(ctx: Context): Boolean {
+        var b = binder?.takeIf { it.isBinderAlive }
+        if (b == null) {
+            bind(ctx)
+            for (i in 0 until 10) { Thread.sleep(100); b = binder?.takeIf { it.isBinderAlive }; if (b != null || !binding) break }
+        }
+        val service = b ?: run { Log.i(TAG, "openHvac: SystemUI service not reached"); return false }
+        if (descriptor != PAGE_SERVICE) { Log.i(TAG, "openHvac not sent: interface ${descriptor ?: "unknown"}"); return false }
+        val data = Parcel.obtain(); val reply = Parcel.obtain()
+        return try {
+            data.writeInterfaceToken(PAGE_SERVICE)
+            service.transact(TX_OPEN_HVAC, data, reply, 0)
+            reply.readException()
+            openedOnPurpose = true
+            Log.i(TAG, "SAIC climate page opened (openHvac)")
+            true
+        } catch (e: Exception) { Log.w(TAG, "openHvac: ${e.message}"); false }
+        finally { data.recycle(); reply.recycle() }
+    }
+
     /** Closes the SAIC climate page; false if the service cannot be reached. */
     fun close(ctx: Context): Boolean {
         val b = binder?.takeIf { it.isBinderAlive } ?: run { bind(ctx); return false }
@@ -70,6 +103,7 @@ object SaicHvacPage {
             data.writeInterfaceToken(token)
             b.transact(TX_STOP_HVAC, data, reply, 0)
             reply.readException()
+            openedOnPurpose = false
             Log.i(TAG, "SAIC climate page closed (stopHVAC)")
             true
         } catch (e: Exception) { Log.w(TAG, "stopHVAC: ${e.message}"); false }

@@ -235,10 +235,18 @@ object NavBar {
         Apps.open(c, Apps.stock(c, Apps.BT_CALL, Apps.BT_PHONE), c.getString(R.string.dock_phone))
     }
 
+    /**
+     * The car's own climate page, never MG4Dash's climate page. The SAIC dock has no climate button: SystemUI draws
+     * the page as its "hvac page" window, pulled down from the banner's climate area (a touch or a swipe down,
+     * StatusBar.startOrCloseHvac), and also opened by its exported page service (PageManagerBinder.openHvac, the same
+     * steps): MG4Dash goes through that service ([SaicHvacPage.open]). Where the page is not SystemUI's (A9
+     * firmwares) or the service does not answer, the SAIC climate app (com.saicmotor.hvac, or com.saicmotor.hmi.hvac's
+     * HvacActivity on old firmwares).
+     */
     private fun openClimate(c: Context) {
-        try {
-            c.startActivity(Intent(c, app.mg4dash.pages.ClimateActivity::class.java)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION))
-        } catch (e: Exception) { Log.w(TAG, "climate: ${e.message}") }
+        Thread {
+            if (app.mg4dash.car.SaicHvacPage.open(c)) return@Thread
+            main.post { Apps.open(c, Apps.stock(c, Apps.HVAC, Apps.HVAC_HMI), c.getString(R.string.dock_climate)) }
+        }.start()
     }
 }

@@ -821,7 +821,9 @@ object CarBridge {
     private fun closeClimateWindow(quiet: Boolean = false): Boolean {
         val focus = focusedWindow()
         if (!quiet) Log.i(TAG, "climate window: ${focus ?: "focus unknown"}")
-        if (focus?.contains("hvac page") != true) return false
+        if (focus?.contains("hvac page") != true) { if (focus != null) SaicHvacPage.openedOnPurpose = false; return false }
+        // Opened by the driver from MG4Dash's side bar: left shown, even when the climate is then turned on from it
+        if (SaicHvacPage.openedOnPurpose) return true
         if (quiet) Log.i(TAG, "climate window: $focus")
         logHvacWindow("shown")
         val ctx = appContext ?: return true

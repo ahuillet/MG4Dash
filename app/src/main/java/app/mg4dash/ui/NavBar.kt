@@ -25,7 +25,7 @@ import app.mg4dash.system.Prefs
  *
  * It lies exactly over the SAIC bar (its place measured on MG4Dash's screen, [measure]): apps keep laying out beside
  * it, and it takes its touches. Hidden with the SAIC bar, when the app in front is in immersive mode (Android Auto,
- * camera, MG4Dash's own screens in full screen).
+ * camera). MG4Dash's own full screen then hides the banner only ([Fullscreen]): the bar stays, home beside it.
  */
 @SuppressLint("StaticFieldLeak")
 object NavBar {

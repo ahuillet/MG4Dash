@@ -9,7 +9,8 @@ import app.mg4dash.system.Prefs
  * Full screen: hides the SAIC side bar and banner (standard SystemUI windows
  * TYPE_NAVIGATION_BAR / TYPE_STATUS_BAR) through Android's immersive mode.
  * "Sticky" mode: a swipe from the left edge or the top brings them back for
- * a few seconds, which always keeps access to the stock controls.
+ * a few seconds, which always keeps access to the stock controls. With MG4Dash's side bar on, the banner only
+ * ([BANNER_HIDDEN]).
  */
 object Fullscreen {
     @Suppress("DEPRECATION")
@@ -20,14 +21,34 @@ object Fullscreen {
         View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or
         View.SYSTEM_UI_FLAG_FULLSCREEN
 
+    /**
+     * MG4Dash's side bar on ([NavBar]): the banner only. The SAIC dock (TYPE_NAVIGATION_BAR) stays shown under the side
+     * bar, which lies over it: Android's window policy keeps the dock's place out of MG4Dash's window (no
+     * LAYOUT_HIDE_NAVIGATION), so home never goes under the side bar, and the side bar, which hides with the dock
+     * (HIDE_NAVIGATION), stays shown and touchable. SAIC's SystemUI adds its banner and dock as the standard status and
+     * navigation bar windows and leaves their hiding to that policy (its own visibility listener only logs).
+     */
+    @Suppress("DEPRECATION")
+    private val BANNER_HIDDEN = View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or
+        View.SYSTEM_UI_FLAG_LAYOUT_STABLE or
+        View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
+        View.SYSTEM_UI_FLAG_FULLSCREEN
+
     /** Bars shown again by the system: hidden again after this delay, the stock controls stay usable meanwhile. */
     private const val REHIDE_MS = 3_000L
+
+    /** Full screen hides the banner only: MG4Dash's side bar is on (it takes the SAIC dock's place). */
+    fun bannerOnly(context: android.content.Context): Boolean = Prefs(context).navBar
 
     @Suppress("DEPRECATION")
     fun apply(activity: Activity) {
         val decor = activity.window.decorView
         watch(activity)
-        decor.systemUiVisibility = if (Prefs(activity).fullscreen) HIDDEN else View.SYSTEM_UI_FLAG_VISIBLE
+        decor.systemUiVisibility = when {
+            !Prefs(activity).fullscreen -> View.SYSTEM_UI_FLAG_VISIBLE
+            bannerOnly(activity) -> BANNER_HIDDEN
+            else -> HIDDEN
+        }
     }
 
     /**
@@ -39,9 +60,10 @@ object Fullscreen {
         if (!Prefs(activity).fullscreen) return
         val decor = activity.window.decorView
         val insets = decor.rootWindowInsets ?: return
-        // All four sides: the SAIC bar is not always on the left (right-hand drive, #108)
-        if (insets.systemWindowInsetTop == 0 && insets.systemWindowInsetLeft == 0 &&
-            insets.systemWindowInsetRight == 0 && insets.systemWindowInsetBottom == 0) return
+        // All four sides: the SAIC bar is not always on the left (right-hand drive, #108). The banner alone with the
+        // side bar on: the dock is meant to stay
+        if (insets.systemWindowInsetTop == 0 && (bannerOnly(activity) || insets.systemWindowInsetLeft == 0 &&
+            insets.systemWindowInsetRight == 0 && insets.systemWindowInsetBottom == 0)) return
         selfChange = true
         decor.systemUiVisibility = View.SYSTEM_UI_FLAG_VISIBLE
         decor.post { selfChange = false; apply(activity) }

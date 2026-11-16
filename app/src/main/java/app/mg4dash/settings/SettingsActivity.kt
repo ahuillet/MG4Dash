@@ -149,7 +149,11 @@ class SettingsActivity : AppCompatActivity() {
         }
         toggle(style, R.string.st_fullscreen, null, { prefs.fullscreen }) { prefs.fullscreen = it; Fullscreen.apply(this); app.mg4dash.ui.ShortcutsPanel.GlobalStrip.update(this); app.mg4dash.ui.EmbeddedApp.refreshImmersive(this) }
         // MG4Dash's side bar over the other apps, in place of the SAIC one
-        toggle(style, R.string.st_nav_bar, R.string.st_nav_bar_desc, { prefs.navBar }) { prefs.navBar = it; app.mg4dash.ui.NavBar.update(this) }
+        toggle(style, R.string.st_nav_bar, R.string.st_nav_bar_desc, { prefs.navBar }) {
+            prefs.navBar = it; app.mg4dash.ui.NavBar.update(this)
+            // Full screen hides the banner only while the side bar is on (the SAIC dock's place stays free)
+            Fullscreen.apply(this); app.mg4dash.ui.EmbeddedApp.refreshImmersive(this)
+        }
         // The navigation full screen in front, instead of in the App card
         toggle(style, R.string.st_nav_front, R.string.st_nav_front_desc, { prefs.navFront }) { prefs.navFront = it }
         // The player's title over the SAIC banner's music line

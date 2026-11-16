@@ -140,8 +140,10 @@ object EmbeddedApp {
     private fun pass(context: Context, pkg: String?, why: String): Boolean = try {
         // The car's package even on the emulator build (app.mg4dash.emu): the key of the common rule
         val self = ImmersivePolicy.MG4DASH
+        // MG4Dash's side bar on: the banner only, the SAIC dock stays under the side bar (see Fullscreen)
+        val mode = if (Fullscreen.bannerOnly(context)) ImmersiveMode.STATUS else ImmersiveMode.FULL
         val wanted = if (pkg != null && app.mg4dash.system.Prefs(context).fullscreen)
-            mapOf(self to setOf(ImmersiveMode.FULL), pkg to setOf(ImmersiveMode.FULL)) else emptyMap()
+            mapOf(self to setOf(mode), pkg to setOf(mode)) else emptyMap()
         val cr = context.contentResolver
         fun get(name: String) = android.provider.Settings.Global.getString(cr, name)?.ifEmpty { null }
         // A refused write stops the pass, the tracking keys as they are: the re-read takes over

@@ -71,10 +71,13 @@ object Log {
     /** A logcat line ("-v epoch") of Radio Dash or of the radio on its band or source: time and our line format. */
     internal fun radioLine(l: String): Pair<Long, String>? {
         val (sec, ms, level, tag, msg) = LOGCAT.find(l)?.destructured ?: return null
-        if (tag.startsWith(PREFIX) || !radio(tag, msg)) return null
+        if (tag.startsWith(PREFIX) || !(radio(tag, msg) || auxio(tag))) return null
         val at = sec.toLong() * 1000 + ms.toLong()
         return at to "${line(at, level, tag)}  $msg"
     }
+
+    /** Auxio's library loading (timings, cache hits, late mount of the USB stick), readable without ADB. */
+    private fun auxio(tag: String) = tag == "Musikr" || tag == "AuxioMusic"
 
     /** Radio Dash, and what the radio says about its band and its source. */
     private fun radio(tag: String, msg: String) = tag == "RadioDash" ||

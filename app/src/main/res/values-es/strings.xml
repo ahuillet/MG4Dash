@@ -715,6 +715,8 @@
     <string name="st_night_sun_nopos">Posición aún desconocida: la hora aparecerá cuando el coche tenga GPS.</string>
     <string name="st_hide_saic_climate">Mantener MG4Dash delante de la pantalla de clima SAIC</string>
     <string name="st_hide_saic_climate_desc">Cuando se enciende el clima (desde MG4Dash o con el botón bajo la pantalla), el launcher original abre su pantalla de clima: MG4Dash vuelve delante.</string>
+    <string name="st_hide_saic_music">Apartar el reproductor de música SAIC</string>
+    <string name="st_hide_saic_music_desc">Cuando el coche abre su reproductor de música por sí solo (memoria USB montada al arrancar…), vuelve la app que estaba delante. Tocar la tarjeta multimedia USB abre Auxio.</string>
     <string name="en_trips_note">%1$d trayectos, según la fecha y suavizados · media (puntos)</string>
     <string name="en_trips_wait">La curva se llena trayecto a trayecto (al menos 2 km por trayecto).</string>
     <string name="en_curve_note">Un punto por km (uno cada 2 minutos parado) · media (discontinua)</string>

@@ -106,6 +106,8 @@ object SaicMedia {
 
     /** Stock music app on the right tab, with the stock launcher's intent: its "module" extra is "bt" or "usb". */
     fun openMusicApp(context: Context, usb: Boolean): Boolean = try {
+        // Opened by MG4Dash: not sent back ([app.mg4dash.system.SaicMusicAway])
+        app.mg4dash.system.Apps.openedAt = android.os.SystemClock.elapsedRealtime()
         context.startActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             .setClassName(HMI_PKG, "$HMI_PKG.ui.activity.MusicActivity")

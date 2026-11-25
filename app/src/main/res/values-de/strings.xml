@@ -715,6 +715,8 @@
     <string name="st_night_sun_nopos">Position noch unbekannt: Die Uhrzeit erscheint, sobald das Auto GPS hat.</string>
     <string name="st_hide_saic_climate">MG4Dash vor dem SAIC-Klimabildschirm halten</string>
     <string name="st_hide_saic_climate_desc">Wenn die Klimaanlage eingeschaltet wird (in MG4Dash oder mit der Taste unter dem Bildschirm), öffnet der Original-Launcher seinen Klimabildschirm: MG4Dash kommt wieder nach vorne.</string>
+    <string name="st_hide_saic_music">SAIC-Musikplayer fernhalten</string>
+    <string name="st_hide_saic_music_desc">Wenn das Auto seinen Musikplayer von selbst öffnet (USB-Stick beim Start eingebunden…), kommt die App davor wieder nach vorne. Ein Tippen auf die USB-Medienkarte öffnet Auxio.</string>
     <string name="en_trips_note">%1$d Fahrten, nach Datum und geglättet · Durchschnitt (gestrichelt)</string>
     <string name="en_trips_wait">Die Kurve füllt sich Fahrt für Fahrt (mindestens 2 km pro Fahrt).</string>
     <string name="en_curve_note">Ein Punkt pro km (einer alle 2 Minuten im Stand) · Durchschnitt (gestrichelt)</string>

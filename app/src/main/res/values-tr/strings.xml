@@ -715,6 +715,8 @@
     <string name="st_night_sun_nopos">Konum henüz bilinmiyor: araç GPS aldığında saat görünecek.</string>
     <string name="st_hide_saic_climate">MG4Dash\'i SAIC klima ekranının önünde tut</string>
     <string name="st_hide_saic_climate_desc">Klima açıldığında (MG4Dash\'ten veya ekranın altındaki düğmeyle) orijinal başlatıcı kendi klima ekranını açar: MG4Dash tekrar öne gelir.</string>
+    <string name="st_hide_saic_music">SAIC müzik çalarını uzak tut</string>
+    <string name="st_hide_saic_music_desc">Araç müzik çalarını kendiliğinden açtığında (başlangıçta takılan USB bellek…), öndeki uygulama geri gelir. USB medya kartına dokunmak Auxio\'yu açar.</string>
     <string name="en_trips_note">%1$d yolculuk, tarihe göre ve yumuşatılmış · ortalama (kesikli)</string>
     <string name="en_trips_wait">Eğri yolculuk yolculuk dolar (yolculuk başına en az 2 km).</string>
     <string name="en_curve_note">Km başına bir nokta (dururken 2 dakikada bir) · ortalama (kesikli)</string>

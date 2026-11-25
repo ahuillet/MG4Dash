@@ -91,6 +91,8 @@ object MediaHub {
         // Auxio (music player): connecting to its media service starts it and restores its last queue,
         // paused, so that it is ready from the car's start. Only if installed: otherwise retried every 30 s
         if (app.mg4dash.system.Firmware.installed(context, AUXIO.packageName)) connectBrowser(AUXIO)
+        // The SAIC music player opened by the car by itself (USB stick mounted…): sent back (setting)
+        app.mg4dash.system.SaicMusicAway.start(context)
         listenRdsText(context)
         if (serviceMedia) {
             SaicMedia.connect(context)
@@ -1559,6 +1561,8 @@ object MediaHub {
             if (fromBluetooth) SaicMedia.btPause()
             SaicMedia.usbPlay().also { ok ->
                 if (!ok) main.post {
+                    // The SAIC music player kept away (setting): not opened, it would come over the screen unasked
+                    if (prefs()?.hideSaicMusic == true) { Log.i(TAG, "USB not ready: the stock music app is kept away, not opened"); return@post }
                     Log.i(TAG, "USB not ready: opening the stock music app")
                     SaicMedia.openMusicApp(ctx, usb = true)
                 }
@@ -2006,6 +2010,9 @@ object MediaHub {
         if (!serviceMedia || radioShown) return false
         val usb = usbShown
         if (!usb && current?.packageName != "com.android.bluetooth") return false
+        // The SAIC music player kept away (setting): the stick's music is Auxio's
+        if (usb && prefs()?.hideSaicMusic == true && app.mg4dash.system.Firmware.installed(ctx, AUXIO_PKG) &&
+            app.mg4dash.system.Apps.openPackage(ctx, AUXIO_PKG, "Auxio")) return true
         return SaicMedia.openMusicApp(ctx, usb)
     }
 

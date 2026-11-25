@@ -715,6 +715,8 @@
     <string name="st_night_sun_nopos">Positie nog onbekend: de tijd verschijnt zodra de auto GPS heeft.</string>
     <string name="st_hide_saic_climate">MG4Dash voor het SAIC-klimaatscherm houden</string>
     <string name="st_hide_saic_climate_desc">Als de klimaatregeling wordt aangezet (in MG4Dash of met de knop onder het scherm), opent de originele launcher zijn klimaatscherm: MG4Dash komt er weer voor.</string>
+    <string name="st_hide_saic_music">SAIC-muziekspeler weghouden</string>
+    <string name="st_hide_saic_music_desc">Als de auto zelf zijn muziekspeler opent (USB-stick gekoppeld bij het starten…), komt de app die ervoor stond terug. Een tik op de USB-mediakaart opent Auxio.</string>
     <string name="en_trips_note">%1$d ritten, op datum en afgevlakt · gemiddelde (gestippeld)</string>
     <string name="en_trips_wait">De curve vult zich rit na rit (minstens 2 km per rit).</string>
     <string name="en_curve_note">Eén punt per km (één per 2 minuten stilstaand) · gemiddelde (gestippeld)</string>

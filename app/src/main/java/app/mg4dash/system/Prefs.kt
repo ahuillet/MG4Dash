@@ -349,6 +349,11 @@ class Prefs(context: Context) {
         get() = sp.getBoolean("hide_saic_climate", true)
         set(v) = sp.edit().putBoolean("hide_saic_climate", v).apply()
 
+    /** The SAIC music player (com.saicmotor.hmi.music) sent back when it comes in front by itself: Auxio plays the stick. */
+    var hideSaicMusic: Boolean
+        get() = sp.getBoolean("hide_saic_music", true)
+        set(v) = sp.edit().putBoolean("hide_saic_music", v).apply()
+
     /** Day / night change: true = 5 s wait and fade (default), false = immediate. */
     /** Auto mode: night also between sunset and sunrise, even with lights off (#64); on by default. */
     var nightBySun: Boolean

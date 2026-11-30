@@ -31,6 +31,17 @@ class WheelKeysTest {
         assertTrue(MediaHub.wheelPlayingAtPress(true, playPause = false, pausedByWheel = true, sincePauseMs = 1_000))
     }
 
+    @Test fun playPauseGoesToTheLastAppAfterTheCarStart() {
+        val auxio = "org.oxycblt.auxio"
+        val there: (String) -> Any? = { if (it == auxio) Unit else null }
+        // Car start: Auxio ready but paused, the card on the paused radio: the key goes to Auxio
+        assertEquals(auxio, MediaHub.wheelLastApp(appShown = false, carPlaying = false, lastApp = auxio, player = there))
+        assertNull("the car's source playing: the key pauses it", MediaHub.wheelLastApp(false, carPlaying = true, lastApp = auxio, player = there))
+        assertNull("an app shown: the usual path", MediaHub.wheelLastApp(appShown = true, carPlaying = false, lastApp = auxio, player = there))
+        assertNull("a car source picked since: none", MediaHub.wheelLastApp(false, false, lastApp = "", player = there))
+        assertNull("the app's player not there (not started)", MediaHub.wheelLastApp(false, false, lastApp = web, player = there))
+    }
+
     @Test fun playPauseTogglesOtherKeysKeepTheState() {
         assertFalse("play / pause on a playing app: paused", MediaHub.wheelReplay(playPause = true, wasPlaying = true))
         assertTrue("play / pause on a paused app: plays", MediaHub.wheelReplay(playPause = true, wasPlaying = false))

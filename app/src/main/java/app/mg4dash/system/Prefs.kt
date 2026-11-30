@@ -349,6 +349,14 @@ class Prefs(context: Context) {
         get() = sp.getBoolean("hide_saic_climate", true)
         set(v) = sp.edit().putBoolean("hide_saic_climate", v).apply()
 
+    /**
+     * The music app (Auxio…) the driver played last, "" none or a car source chosen since: the wheel's play / pause
+     * goes to it while the car's source is paused, even at the next start, before the app is shown.
+     */
+    var lastApp: String
+        get() = sp.getString("last_app", "") ?: ""
+        set(v) = sp.edit().putString("last_app", v).apply()
+
     /** The SAIC music player (com.saicmotor.hmi.music) sent back when it comes in front by itself: Auxio plays the stick. */
     var hideSaicMusic: Boolean
         get() = sp.getBoolean("hide_saic_music", true)

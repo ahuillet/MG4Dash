@@ -170,6 +170,7 @@ object MediaHub {
     fun select(pkg: String) {
         if (BuildConfig.MOCK) return
         userAction("source $pkg picked")
+        forgetApp(pkg)
         remember(pkg); autoTarget = null
         pinnedPkg = pkg
         main.post { reevaluate() }
@@ -722,16 +723,46 @@ object MediaHub {
     /** During a wheel silence, a new car source [src]: the delay before the sound comes back, null while the radio has it. */
     internal fun wheelSilenceEndsIn(src: String?): Long? = if (src == RADIO) null else WHEEL_SILENCE_TAIL_MS
 
+    /**
+     * Play / pause with no app shown: the app the driver played last ([app.mg4dash.system.Prefs.lastApp]), if the car's
+     * source is paused and the app's player is there. At the car's start Auxio is ready but paused, so the card shows the
+     * car's source: without this, the key went to the radio until Auxio was played once from its screen.
+     */
+    private fun lastAppToPlay(): String? =
+        wheelLastApp(otherAppShown(), realPlaying(), prefs()?.lastApp, ::controllerOf)
+
+    /** See [lastAppToPlay]: [lastApp] when no app is shown, the car's source not playing, and [lastApp]'s player there. */
+    internal fun wheelLastApp(appShown: Boolean, carPlaying: Boolean, lastApp: String?, player: (String) -> Any?): String? =
+        lastApp?.takeIf { !appShown && !carPlaying && it.isNotEmpty() && player(it) != null }
+
+    private fun controllerOf(pkg: String): MediaController? =
+        lastCandidates.firstOrNull { it.packageName == pkg } ?: browserControllers[pkg]
+
+    /** An app started playing ([pauseOthersOnStart]): noted as the driver's last app. */
+    private fun rememberApp(pkg: String) {
+        val p = prefs() ?: return
+        if (p.lastApp != pkg) { p.lastApp = pkg; Log.i(TAG, "last app played: $pkg") }
+    }
+
+    /** A car source picked by the driver: the wheel's play / pause goes to it, not to the last app any more. */
+    private fun forgetApp(pkg: String) {
+        val p = prefs() ?: return
+        if (p.lastApp.isNotEmpty() && pkg != p.lastApp) { Log.i(TAG, "last app forgotten ($pkg picked)"); p.lastApp = "" }
+    }
+
     fun wheelPressed(forward: Boolean?, playPause: Boolean = false) {
         if (forward != null) userAction("wheel ${if (forward) "next" else "previous"}")
         // A press during the silence: the volume back before the car applies this key's step, which would be lost
         else endWheelSilence(if (playPause) "play / pause key" else "volume key")
-        val app = current?.packageName?.takeIf { otherAppShown() } ?: recentBack() ?: return
+        val shown = current?.packageName?.takeIf { otherAppShown() }
+        val app = shown ?: recentBack() ?: (if (playPause) lastAppToPlay() else null) ?: return
         // DiAuto reads play / pause itself: passed on, it would pause and restart at once
         if (playPause && handlesWheelKeys(app)) return
         wheelPlayPause = playPause
         wheelFrom = app
         if (current?.packageName == app) wheelPlaying = current?.let { isPlaying(it) } == true
+        // The last app played, not shown yet (Auxio after the car's start): its own state
+        else if (shown == null && recentBack() == null) wheelPlaying = controllerOf(app)?.let { isPlaying(it) } == true
         // Paused by the wheel and not played since: its player may still say "playing" for a moment,
         // which made the next press pause it again instead of playing (#36, two presses to resume)
         // A "playing" seen long after that pause is real (played again from the page itself)
@@ -935,6 +966,7 @@ object MediaHub {
             return
         }
         Log.i(TAG, "source picked: $next")
+        forgetApp(next)
         userPick = next; userPickAt = android.os.SystemClock.uptimeMillis(); userPickRetried = false
         wheelFrom = null; wheelBack = null // user's choice: no automatic return to the app
         promptFrom = null
@@ -1323,6 +1355,7 @@ object MediaHub {
         val now = candidates.filter { isApp(it.packageName) && it.playbackState?.state == PlaybackState.STATE_PLAYING }
         val nowPkgs = now.map { it.packageName }.toSet()
         val started = nowPkgs - appsPlaying
+        if (started.size == 1) rememberApp(started.first())
         if (started.size == 1 && nowPkgs.size > 1) {
             val keep = started.first()
             now.filter { it.packageName != keep }.distinctBy { it.packageName }.forEach {
@@ -1800,6 +1833,8 @@ object MediaHub {
     fun wheelPlayPressed() {
         if (BuildConfig.MOCK) return
         userAction("wheel play")
+        // The last app gets the key (wheelPressed): the paused car source is not restarted
+        if (lastAppToPlay() != null) return
         val c = current ?: return
         if (c.packageName == RADIO || c.packageName !in CAR_SOURCES) return
         if (playingAt.containsKey(c.packageName) || isPlaying(c)) return
